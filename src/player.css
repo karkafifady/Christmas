@@ -1,0 +1,10 @@
+body.phone-page{display:flex;justify-content:center;align-items:flex-start;height:auto;min-height:100dvh;overflow:auto;padding:1rem;background:radial-gradient(ellipse at 50% 10%,#19452d,#04150e 65%);font-size:clamp(16px,4.2vw,20px)}
+.phone-card{width:min(100%,28rem);padding:1.1rem;text-align:center;display:grid;gap:1rem;margin-top:3vh}
+.phone-card h1{font:bold italic 1.65rem Lora,Georgia,serif;color:#ffdf89}
+.phone-card h2{font-size:1.2rem}.phone-card p{color:#d8e5ce}
+.phone-tree{width:3.8rem;max-height:5rem;object-fit:contain;margin:auto}
+.phone-card form{display:grid;gap:.9rem;text-align:left}
+.phone-card form input,.phone-card form select{width:100%;min-height:3rem}
+.phone-card form button{min-height:3rem}
+.phone-card .phone-small{font-size:.85rem;color:var(--muted)}
+#phone-status{padding:.65rem;background:#061b10;border:1px solid #6f794b;border-radius:.65rem;overflow-wrap:anywhere}

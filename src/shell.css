@@ -146,3 +146,16 @@ html.reduce *{transition-duration:.01ms!important;animation-duration:.01ms!impor
 .reward-edit .ok{color:#a7f5a9}.reward-edit .bad{color:#ff9b84}
 .reward-totals{font-weight:bold;font-variant-numeric:tabular-nums}
 @media(max-width:800px){.score-board{gap:3px}.roster-list{grid-template-columns:1fr}.roster-head{flex-wrap:wrap}.reward-edit{font-size:.8rem}.reward-edit input{font-size:.85rem}}
+.cloud-badge{color:var(--gold);font-size:.77rem;max-width:7rem;line-height:1.15;text-align:center;padding:.3em!important}
+.cloud-note{font-weight:bold;color:var(--gold)!important;overflow-wrap:anywhere}
+#cloud-login{display:grid;gap:.8rem;max-width:28rem;margin:auto;text-align:left}
+#cloud-login label{display:grid;gap:.3rem}
+.cloud-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.cloud-links article{padding:.75rem;min-width:0}
+.cloud-links input{width:100%;font-size:.75rem;margin:.2rem 0}
+.cloud-links button{font-size:.8rem;padding:.4em .65em;margin:.2rem}
+.cloud-qr{background:#fff;margin:.6rem auto;width:min(100%,9.5rem);aspect-ratio:1}
+.cloud-qr svg{display:block;width:100%;height:100%}
+.mu-phone-actions{display:grid;gap:.45rem;margin-top:.5rem}
+.mu-phone-actions button{font-size:.85rem;padding:.45em .5em}
+@media(max-width:800px){.cloud-badge{max-width:3.5rem;font-size:.57rem}.cloud-links{grid-template-columns:1fr}}

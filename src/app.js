@@ -10,7 +10,7 @@ function rand(n){if(!Number.isInteger(n)||n<1)throw Error('Invalid random range'
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function team(i){return s.teams[i]?.map(esc).join(' &amp; ')||esc('Team '+(i+1))}
 function reduced(){return s.config.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches}
-function save(){try{if(!demo)localStorage.setItem(storageKey,JSON.stringify(s));saveFailed=false}catch(e){saveFailed=true}if($('save-alert'))$('save-alert').innerHTML=saveFailed?bi('Save failed','تعذر الحفظ'):'';return !saveFailed}
+function save(){try{if(!demo)localStorage.setItem(storageKey,JSON.stringify(s));saveFailed=false}catch(e){saveFailed=true}if($('save-alert'))$('save-alert').innerHTML=saveFailed?bi('Save failed','تعذر الحفظ'):'';window.Cloud?.changed?.();return !saveFailed}
 function record(game,action,data={}){s.events.push({game,action,data:JSON.parse(JSON.stringify(data)),time:new Date().toISOString()});save()}
 function ranksValid(groups,n){return Array.isArray(groups)&&groups.length>0&&groups.every(g=>Array.isArray(g)&&g.length&&g.every(i=>Number.isInteger(i)&&i>=0&&i<n))&&groups.flat().length===n&&new Set(groups.flat()).size===n}
 function rankPoints(rank,n){return 100-60*rank/(n-1)}

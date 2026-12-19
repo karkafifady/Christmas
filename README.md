@@ -1,4 +1,4 @@
-# Christmas Championship 2026 — v3.0.1
+# Christmas Championship 2026 — v3.1.0
 
 Bilingual English / Arabic, TV-oriented, local-first Christmas tournament. All runtime assets are local; no install, build, or network connection required for the host games.
 
@@ -40,3 +40,13 @@ Do not send account passwords, private keys or service-account credentials. The 
 ## Version history and checks
 
 The ZIP includes `.git` with the original import and revision commits. Run `git log --oneline` or `git tag` to inspect versions. `npm test` performs mocked-browser tests for core scoring, drawing, persistence, precision and Fear Pong. No dependencies are required. Revised screens were also checked in a desktop browser, including wheels, coin toss, precision inputs, blind-click timer, and finale. Actual TV hardware, mobile remote play, a complete live tournament and real song files still need validation.
+
+## Firebase (v3.1.0)
+
+This release includes the configured Firebase project, private host-only cloud snapshot, anonymous team-phone claims, per-clip submissions, and on-device QR codes. Before using it, publish `database.rules.json` in the Firebase Realtime Database Rules tab; enable Email/Password and Anonymous sign-in. Do not enable public read/write rules.
+
+Host: open Settings > Saves > Cloud & phones, sign in with the configured host account. Choose Start cloud save to upload current local progress, or Restore cloud save if one exists. Cloud updates automatically while active; localStorage and TXT export continue to work. A revision check pauses synchronization if another host changes the cloud copy. The same browser resumes sync on reload if its previous revision still matches. Audio files remain local and should be reselected following reload.
+
+After the draw, open Cloud & phones to obtain each team's private QR/link. One phone claims each invitation. In Reversed Song, start a clip and have each team select and lock an answer. Click Load phone answers on the TV; answers are scored only once per clip and only revealed on the host after all active teams submit. Manual submission remains available. Replace phone revokes its previous link and pending response. Reset All removes the cloud snapshot's old results and revokes existing invitations on the next successful sync; Reset Game clears only that game.
+
+Rules have not been published by this repository and live tests require the host to publish them and sign in. The cloud model tests cover serialization, invitation ownership fields, clip isolation, resets and QR generation; these are not Firebase Emulator security-rule tests.

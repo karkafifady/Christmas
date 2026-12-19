@@ -112,7 +112,7 @@ window.Music = (() => {
       </section>
       <aside class="panel mu-answers"><h3>${bi('Submissions','الإجابات')}</h3>
         <div class="mu-rows">${rows}</div>
-        <small>${bi('Manual entry','إدخال يدوي')}</small>
+        <small>${bi('Manual entry','إدخال يدوي')}</small><div class="mu-phone-actions"><button class="quiet" onclick="Cloud.open()">${bi('Phones / QR','الهواتف')}</button><button onclick="Cloud.collect()" ${waiting?'':'disabled'}>${bi('Load phone answers','تحميل الإجابات')}</button></div>
       </aside>
     </div>`
   }
@@ -215,6 +215,7 @@ window.Music = (() => {
         m.phase = 'guess'
         m.answers = {}
         m.started = Date.now()
+        m.cloudClip = 'c'+Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('')
         record('song','clip',{clip:m.intervals.length,question:m.rounds.length+1})
         render()
       }
@@ -262,7 +263,15 @@ window.Music = (() => {
     const index = $('guess'+i)?.value
     if (!index || !m?.library[index] || m.phase !== 'guess' || !awaiting(m,i)) return
     closeModal()
-    m.answers[i] = {name:m.library[index], ms:Math.max(0,Date.now()-m.started)}
+    accept(i,Number(index),Math.max(0,Date.now()-m.started))
+  }
+  function acceptRemote(i,index,ms,id){
+    if(!window.CloudModel||CloudModel.clipId(s.song)!==id)return;
+    accept(i,index,ms);
+  }
+  function accept(i,index,ms){
+    const m=s.song;if(!m?.library[index]||m.phase!=='guess'||!awaiting(m,i))return;
+    m.answers[i] = {name:m.library[index], ms:Math.max(0,Math.min(Number(ms)||0,Date.now()-m.started))}
     if (m.active.some(j => awaiting(m,j))) {
       record('song','locked',{i})
       render()
@@ -336,5 +345,5 @@ window.Music = (() => {
     }
     return true
   }
-  return {view, leave, afterReset, add, play, choose, submit, complete, valid}
+  return {view, leave, afterReset, add, play, choose, submit, acceptRemote, complete, valid}
 })()
