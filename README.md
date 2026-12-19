@@ -1,4 +1,4 @@
-# Christmas Championship 2026 — v3.0.0
+# Christmas Championship 2026 — v3.0.1
 
 Bilingual English / Arabic, TV-oriented, local-first Christmas tournament. All runtime assets are local; no install, build, or network connection required for the host games.
 
@@ -19,7 +19,7 @@ Quick isolated demos: `?demo=1` (Fear Pong), `?demo=2` (Perfect Split), `?demo=3
 - The scoreboard sorts teams by total points, highest first, with draw order breaking equal scores on the display. For four teams, points are 100, 80, 60 and 40. Shared places receive averaged points; the point range is scaled for other team counts.
 - Fear Pong includes coin tossing, brackets for four teams, cup hits, misses, alternating players, undo and last-cup rebuttals. This game uses four teams.
 - Perfect Split ranks relative weight error, with configurable rounds. Second Matching ranks absolute time error, with a large blind-click timer. Tie options: share points or play a further round.
-- Reward wheels use ten equal segments, with stable reward colors and rank-dependent odds (80/70/60/50% default win odds). Each team spins once per game.
+- Reward wheels use ten equal segments, with stable reward colors and rank-dependent odds (80/70/60/50% default win odds). Each team spins once per game. Settings supports adding/removing custom rewards (up to 7 actual prizes plus no reward) and editing segment counts per place. Once any wheel is spun, that game retains its original reward configuration. Roster changes after the draw require confirmation and restart the tournament.
 - Finale includes podium, overall tie challenge, and per-player statistics.
 - Reversed Song uses locally selected audio files, random non-overlapping 5–10 second clips (shorter at the end if needed), all-team answer reveal and extra songs for ties. Phone submission is not connected yet. Use the host interface for manual team submissions.
 

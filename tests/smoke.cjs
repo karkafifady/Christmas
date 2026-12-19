@@ -30,3 +30,23 @@ assert.equal(run('s.stats.split.length'),0);assert.equal(run('s.results.split'),
 run("localStorage.setItem('christmas26-v2','old data');resetAll()");
 assert.equal(run('s.draw.length'),0);assert.equal(run('Object.keys(s.results).length'),0);assert.equal(run('s.events.length'),1);assert.equal(run('s.events[0].action'),'reset-all');assert.equal(saved.has('christmas26-v2'),false);assert.equal(JSON.parse(saved.get('christmas26-v3')).draw.length,0);
 console.log('Draw, points, rewards, split and persistent resets passed');
+
+// Editable settings and wheel history: changing names/counts must not rewrite earlier prizes.
+run("s=fresh();for(let i=0;i<7;i++)window.Draw.spin();finish('pong',[[2],[0],[1],[3]]);window.Rewards.spin(2)");
+const original=run("JSON.stringify(rewardConfig('pong').labels)");
+run("readRewards=()=>({labels:[['Chocolate','شوكولا'],['Cookie','بسكويت'],['Candy','حلوى'],['Mystery gift','هدية'],['Try next time','حظ أوفر']],counts:[[3,1,3,1,2],[3,1,2,1,3],[2,1,2,1,4],[2,1,1,1,5]]});saveRewards();window.Rewards.spin(0)");
+assert.equal(run("s.config.labels.length"),5);
+assert.equal(run("JSON.stringify(rewardConfig('pong').labels)"),original);
+assert.equal(run("valid(s)"),true);
+run("finish('split',[[0],[1],[2],[3]])");
+assert.equal(run("rewardConfig('split').labels.length"),5);
+assert.match(run("window.Rewards.view()"),/Cookie/);
+run("window.Rewards.spin(0)");
+assert.equal(run("valid(s)"),true);
+run("readRoster=()=>({players:['Fadi','Charbel','Rodin','Ricardo','New player','Dany','Rita','Roger'],count:'4'});saveRoster()");
+assert.equal(run("s.players.includes('New player')"),true);
+assert.equal(run("s.draw.length"),0);
+assert.equal(run("Object.keys(s.prizes).length"),0);
+assert.equal(run("s.config.labels.length"),5);
+assert.equal(run("valid(s)"),true);
+console.log('Editable roster, custom rewards and preserved reward history passed');

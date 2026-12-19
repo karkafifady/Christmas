@@ -232,7 +232,7 @@ window.Finale = (() => {
       ${games.map(g=>{
         if(!s.results[g])return `<td>${empty}</td>`;
         const prize=s.prizes[g]?.[i]?.prize;
-        return `<td>${num(pointsFor(g,i))}<small>${prize!=null?both(s.config.labels[prize]):bi('Spin pending','بانتظار الدوران')}</small></td>`;
+        return `<td>${num(pointsFor(g,i))}<small>${prize!=null?both(rewardConfig(g).labels[prize]):bi('Spin pending','بانتظار الدوران')}</small></td>`;
       }).join('')}
       <td class="fc-best">${num(totals(i))}</td>
     </tr>`).join('')}

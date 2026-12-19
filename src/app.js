@@ -48,12 +48,14 @@ function render(){
   else activeModule=({teams:window.Draw,pong:window.Pong,split:window.Precision,timing:window.Precision,song:window.Music,finale:window.Finale})[page];
   $('stage').innerHTML=html??activeModule.view();scorebar();updateTools();activeModule?.mount?.();
 }
+function validRewards(c){return !!c&&Array.isArray(c.labels)&&c.labels.length>=2&&c.labels.length<=8&&c.labels.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string'&&y.trim().length&&y.length<=50))&&Array.isArray(c.counts)&&c.counts.length===4&&c.counts.every(a=>Array.isArray(a)&&a.length===c.labels.length&&a.every(x=>Number.isInteger(x)&&x>=0)&&a.reduce((b,x)=>b+x,0)===10)}
+function rewardConfig(g,state=s){return Object.values(state.prizes[g]||{}).find(x=>x.rewardConfig)?.rewardConfig||state.config}
 function valid(value){
  try{let v=value,n=v.teams.length,c=v.config;if(v.version!==3||!Array.isArray(v.players)||n<2||n>8||v.players.length<n||v.players.length>n*3||v.players.some(x=>typeof x!=='string'||!x.trim()||x.length>40)||new Set(v.players).size!==v.players.length||!Array.isArray(v.draw)||new Set(v.draw).size!==v.draw.length||!v.draw.every(x=>v.players.includes(x)))return false;
  if(!v.teams.every((t,i)=>Array.isArray(t)&&JSON.stringify(t)===JSON.stringify(v.draw.filter((_,j)=>j%n===i))))return false;
- if(!c||!Array.isArray(c.counts)||c.counts.length!==4||!c.counts.every(a=>Array.isArray(a)&&a.length===4&&a.every(x=>Number.isInteger(x)&&x>=0)&&a.reduce((b,x)=>b+x,0)===10)||!Array.isArray(c.labels)||c.labels.length!==4||!c.labels.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string'&&y.length&&y.length<=50))||!Number.isInteger(c.rounds)||c.rounds<1||c.rounds>20||!Number.isInteger(c.questions)||c.questions<1||c.questions>100||!Number.isFinite(c.volume)||c.volume<0||c.volume>1)return false;
+ if(!validRewards(c)||!Number.isInteger(c.rounds)||c.rounds<1||c.rounds>20||!Number.isInteger(c.questions)||c.questions<1||c.questions>100||!Number.isFinite(c.volume)||c.volume<0||c.volume>1)return false;
  if(!v.results||!Object.entries(v.results).every(([g,r])=>games.includes(g)&&ranksValid(r,n)))return false;
- if(!v.prizes||!Object.entries(v.prizes).every(([g,pr])=>games.includes(g)&&v.results[g]&&pr&&Object.entries(pr).every(([i,x])=> Number.isInteger(+i)&&+i>=0&&+i<n&&x&&Number.isInteger(x.prize)&&x.prize>=0&&x.prize<4&&Number.isInteger(x.k)&&x.k>=0&&x.k<10)))return false;
+ if(!v.prizes||!Object.entries(v.prizes).every(([g,pr])=>games.includes(g)&&v.results[g]&&pr&&Object.entries(pr).every(([i,x])=> Number.isInteger(+i)&&+i>=0&&+i<n&&x&&Number.isInteger(x.prize)&&x.prize>=0&&x.prize<rewardConfig(g,v).labels.length&&(!x.rewardConfig||validRewards(x.rewardConfig))&&Number.isInteger(x.k)&&x.k>=0&&x.k<10)))return false;
  if(!Array.isArray(v.events)||!v.stats||!games.every(g=>Array.isArray(v.stats[g])&&v.stats[g].every(x=>x&&Number.isInteger(x.i)&&v.teams[x.i]?.includes(x.n))))return false;
  for(const [g,m] of Object.entries({pong:window.Pong,split:window.Precision,timing:window.Precision,song:window.Music,finale:window.Finale}))if(v[g]!=null&&m?.valid&&!m.valid(v[g],v))return false;
  return true}catch{return false}

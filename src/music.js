@@ -6,9 +6,10 @@ window.Music = (() => {
   const title = filename => filename.replace(/\.[^.]+$/, '')
   const fresh = () => ({
     library: [], used: [], scores: indices().map(() => 0), groups: [indices()],
-    active: indices(), rounds: [], phase: 'idle', answers: {}, intervals: [], current: null
+    active: indices(), rounds: [], phase: 'idle', answers: {}, intervals: [], current: null, plan: s.config.questions
   })
-  const over = m => m.rounds.length >= s.config.questions
+  const plan = m => m.plan ?? s.config.questions
+  const over = m => m.rounds.length >= plan(m)
   const done = m => over(m) && m.groups.every(g => g.length === 1)
   const awaiting = (m, i) => m.active.includes(i) && !Object.prototype.hasOwnProperty.call(m.answers, i)
   const performer = (m, i) => {
@@ -83,8 +84,8 @@ window.Music = (() => {
     return `<div class="mu">
       <aside class="mu-library">
         <div class="panel mu-info">
-          <h3>${question > s.config.questions ? bi('Tie-break','كسر التعادل') : bi('Song','الأغنية')}</h3>
-          <strong>${question > s.config.questions ? question - s.config.questions : question + ' / ' + s.config.questions}</strong>
+          <h3>${question > plan(m) ? bi('Tie-break','كسر التعادل') : bi('Song','الأغنية')}</h3>
+          <strong>${question > plan(m) ? question - plan(m) : question + ' / ' + plan(m)}</strong>
           <hr>
           <h3>${bi('Clip','المقطع')}</h3>
           <strong>${m.intervals.length || 1}</strong>
@@ -272,7 +273,7 @@ window.Music = (() => {
     const question = m.rounds.length + 1
     for (const j of m.active) {
       s.stats.song.push({
-        n:performer(m,j), i:j, round:Math.max(0,question - s.config.questions), question,
+        n:performer(m,j), i:j, round:Math.max(0,question - plan(m)), question,
         clip:m.intervals.length, correct:winners.includes(j), ms:m.answers[j].ms, answer:m.answers[j].name
       })
     }

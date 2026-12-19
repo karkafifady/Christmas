@@ -18,6 +18,13 @@
     ['#d53e48','#a31022','#690411'], ['#5b6264','#333e42','#1b2227']
   ];
 
+  const extraColors = [
+    ['#bf83e2','#753c9b','#431e65'], ['#f5a751','#b96619','#763500'],
+    ['#59cfc7','#16877e','#064d49'], ['#ed88b1','#b83e77','#6b1f49']
+  ];
+  const paletteFor = n => [...rewardColors.slice(0,3),...extraColors].slice(0,n-1).concat([rewardColors[3]]);
+  const iconFor = (i,n) => symbols[i===n-1?3:Math.min(i,2)];
+
   function nameSegments(n,offset) {
     // All neighbors including the seam must differ, even on odd-sized wheels.
     const order = Array.from({length:n}, (_,i) => [0,1,2,1][i%4]);
@@ -77,7 +84,8 @@
     const n = layout.length;
     const people = id === 'draw';
     const prefix = 'wh-' + id;
-    const palette = people ? nameColors : rewardColors;
+    const prizeCount = people ? 0 : rewardConfig(page).labels.length;
+    const palette = people ? nameColors : paletteFor(prizeCount);
     const at = rotation => `${270*Math.sin(rotation)} ${-270*Math.cos(rotation)}`;
     const angle = stoppedIndex == null ? 0 : landing(stoppedIndex,n);
     return `<svg class="wh-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 600 620">
@@ -108,7 +116,7 @@
                 fill="url(#${prefix}-c${color})" stroke="#f9d078" stroke-width="2.1"/>
               <g transform="rotate(${rotation}) translate(0 ${people ? -174 : -181}) rotate(${symbolAngle})"
                 fill="${people && color===1 ? '#321008' : '#fff8db'}">
-                ${people ? label(labels[i],n) : `<g transform="translate(-59 -59) scale(1.18)" class="wh-icon">${symbols[color]}</g>`}
+                ${people ? label(labels[i],n) : `<g transform="translate(-59 -59) scale(1.18)" class="wh-icon">${iconFor(color,prizeCount)}</g>`}
               </g>
             </g>`;
           }).join('')}
@@ -216,7 +224,9 @@
 
   // Find a cyclic arrangement with as little clustering as possible. The
   // frequencies are exact even when the host assigns ten slots to one prize.
+  const segmentCache = new Map();
   function rewardSegments(counts) {
+    const key=counts.join();if(segmentCache.has(key))return segmentCache.get(key);
     const arrangement = [];
     const free = counts.slice();
     let best, lowest = Infinity;
@@ -227,13 +237,13 @@
         best=arrangement.slice();
         return;
       }
-      for(let kind=0;kind<4;kind++) {
+      for(let kind=0;kind<counts.length;kind++) {
         if(!free[kind]) continue;
         let delta=0;
         for(let j=0;j<arrangement.length;j++) if(arrangement[j]===kind) {
           const gap=arrangement.length-j;
           const d=Math.min(gap,10-gap);
-          delta+=[0,10000,100,10,1,0][d]*(kind===3?2:1);
+          delta+=[0,10000,100,10,1,0][d]*(kind===counts.length-1?2:1);
         }
         free[kind]--;
         arrangement.push(kind);
@@ -244,16 +254,16 @@
       }
     }
     place(0);
-    return best;
+    segmentCache.set(key,best);return best;
   }
 
   function rewardRows() {
-    const saved=s.prizes[page] || {};
+    const saved=s.prizes[page] || {},config=rewardConfig(page);
     const rows=[];
     for (const group of s.results[page] || []) {
       const rank=rows.length+1;
       const bucket=Math.round(3*(rank-1)/(s.teams.length-1));
-      const pattern=rewardSegments(s.config.counts[bucket]);
+      const pattern=rewardSegments(config.counts[bucket]);
       for (const id of group) {
         const result=saved[id];
         rows.push({id,rank,result,layout:result?.layout || pattern});
@@ -270,18 +280,19 @@
     const k=rand(layout.length);
     const prize=layout[k];
     s.prizes[page] ??= {};
-    s.prizes[page][id]={k,prize,rank,layout};
+    const config=rewardConfig(page),lost=prize===config.labels.length-1;
+    s.prizes[page][id]={k,prize,rank,layout,...(!Object.keys(s.prizes[page]).length?{rewardConfig:JSON.parse(JSON.stringify({labels:config.labels,counts:config.counts}))}:{})};
     record(page,'spin',{i:id,k,prize,rank});
     animate('reward'+id,k,layout.length,()=>{
       render();
-      if(prize!==3) confetti();
-      sound(prize===3?'miss':'win');
-      toast(`<b>${team(id)}</b> &nbsp; ${bi(...s.config.labels[prize])}`);
+      if(!lost) confetti();
+      sound(lost?'miss':'win');
+      toast(`<b>${team(id)}</b> &nbsp; ${bi(...config.labels[prize])}`);
     });
   }
 
   function rewardsView() {
-    const rows=rewardRows();
+    const rows=rewardRows(),config=rewardConfig(page),n=config.labels.length,palette=paletteFor(n);
     const next=rows.find(r=>!r.result);
     const columns=rows.length<=4 ? rows.length : Math.ceil(rows.length/2);
     return `<div class="wh-rewards">
@@ -289,9 +300,9 @@
       <div class="wh-cards ${rows.length>4 ? 'wh-many' : ''}" style="--wh-cols:${columns}">
         ${rows.map(({id,rank,result,layout})=>{
           const active=next?.id===id;
-          const prob=layout.filter(x=>x!==3).length*10;
+          const prob=layout.filter(x=>x!==n-1).length*10;
           const enabled=active?'':'disabled';
-          const title=result ? bi(...s.config.labels[result.prize]) : bi('Spin','دوّر العجلة');
+          const title=result ? bi(...config.labels[result.prize]) : bi('Spin','دوّر العجلة');
           return `<article class="wh-card panel ${active?'wh-active':''}">
             <div class="wh-info"><h3>#${rank}&ensp;${team(id)}</h3>
               <span>${prob}% &nbsp;${bi('Win chance','فرصة الربح')}</span></div>
@@ -303,8 +314,8 @@
           </article>`;
         }).join('')}
       </div>
-      <div class="wh-key">${s.config.labels.map(([en,ar],i)=>`<span>
-        <svg viewBox="0 0 100 100" aria-hidden="true" style="background:${rewardColors[i][1]}">${symbols[i]}</svg>
+      <div class="wh-key">${config.labels.map(([en,ar],i)=>`<span>
+        <svg viewBox="0 0 100 100" aria-hidden="true" style="background:${palette[i][1]}">${iconFor(i,n)}</svg>
         <span>${bi(en,ar)}</span></span>`).join('')}</div>
     </div>`;
   }

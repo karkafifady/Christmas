@@ -125,3 +125,24 @@ html.reduce *{transition-duration:.01ms!important;animation-duration:.01ms!impor
 #stage{grid-row:4;grid-column:1;min-width:0;min-height:0}
 #scores{grid-column:1}
 @media(min-width:801px){.top-tools{left:2.5%;top:3.0vh}.top-tools.right{right:2.5%;left:auto}.brand h1{font-size:min(5.3vh,3.55vw)}.santa{--edge:11.5vw;--mh:10.2vh}}
+
+/* Score digits must remain distinct at TV viewing distance. */
+.score-board{gap:clamp(3px,.42vw,9px);flex-shrink:0;align-items:center}
+.score-board svg{flex-shrink:0;filter:drop-shadow(0 0 .13rem #ff1d1d88)}
+#scores.many .score-board{gap:clamp(2px,.21vw,5px);padding-inline:.38vw}
+.roster-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;text-align:left;margin-bottom:.7rem}
+.roster-head input{width:4.7em;margin-left:.35em}
+.roster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.roster-row{display:flex;gap:.35rem;align-items:center}
+.roster-row input{flex:1;min-width:0;width:100%}
+.roster-row button,.reward-edit button{flex:none;padding:.32em .65em;line-height:1.35;color:#ffd2bb;font-size:1.15em}
+.reward-edit-scroll{overflow:auto;max-width:100%;margin-top:.7rem}
+.reward-edit{border-collapse:separate;border-spacing:.35rem;width:100%;min-width:440px;table-layout:fixed}
+.reward-edit th{color:var(--gold);font-size:.88rem}
+.reward-edit th:nth-child(1),.reward-edit th:nth-child(2){width:28%}
+.reward-edit th:last-child{width:2.1rem}
+.reward-edit input{width:100%;padding:.46em .35em}
+.reward-edit input[type=number]{text-align:center;appearance:textfield}
+.reward-edit .ok{color:#a7f5a9}.reward-edit .bad{color:#ff9b84}
+.reward-totals{font-weight:bold;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.score-board{gap:3px}.roster-list{grid-template-columns:1fr}.roster-head{flex-wrap:wrap}.reward-edit{font-size:.8rem}.reward-edit input{font-size:.85rem}}
