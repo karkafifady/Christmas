@@ -1,0 +1,197 @@
+.wh-draw, .wh-rewards {
+  width: 100%; height: 100%;
+  display:grid;
+  min-height:0;
+  align-items:center;
+  text-align:center;
+}
+.wh-draw {
+  grid-template-columns: minmax(0,40fr) minmax(0,60fr);
+  grid-template-rows:minmax(0,1fr);
+  gap:1.75%;
+  padding:0 3.5%;
+}
+button.bare.wh-dial, button.bare.wh-dial:disabled {
+  display:block;
+  place-self:center;
+  width:100%; height:100%;
+  min-width:0; min-height:0;
+  max-width:100%;
+  padding:0;
+  border-radius:50%;
+  color:inherit;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  filter:none;
+  opacity:1;
+  transition:filter .25s ease;
+}
+button.bare.wh-dial:enabled:hover {
+  filter:brightness(1.09);
+  transform:none;
+}
+button.bare.wh-dial:focus-visible {outline:2px solid #fff4bb;outline-offset:1px}
+.wh-svg {
+  display:block;
+  width:100%; height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 .28rem .4rem #000b) drop-shadow(0 0 .45rem #ffae2980);
+}
+.wh-icon {filter:drop-shadow(0px 4px 3px #0108119c)}
+.wh-name {
+  font-family:Arial, sans-serif;
+  font-weight:800;
+  letter-spacing:0;
+  text-shadow:0 1px 2px #10080535;
+}
+.wh-arrow {filter:drop-shadow(0 5px 5px #1c0804b3)}
+.wh-board {
+  width:100%;
+  display:grid;
+  align-items:center;
+  justify-items:center;
+  gap:1.2rem;
+  padding-right:1rem;
+}
+.wh-draw h2, .wh-rewards h2 {
+  font-size:clamp(1.45rem,6.6cqh,2.1rem);
+}
+.wh-teams {
+  width:100%;
+  display:grid;
+  align-items:center;
+  gap:1.25rem;
+  padding:1.15rem 1.25rem;
+  background:
+    linear-gradient(120deg,#ffdd7521,transparent 65%),
+    radial-gradient(ellipse at 50% 95%, #1550279e, transparent 70%),
+    linear-gradient(#071c12e6,#05170fcb);
+  border-color:#c3994973;
+  box-shadow:inset 0 0 1.3rem #fac8650c,0 .3rem .8rem #0003;
+}
+.wh-teams h3 {color:var(--cream)}
+.wh-grid,.wh-cards {
+  display:grid;
+  grid-template-columns:repeat(var(--wh-cols),minmax(0,1fr));
+  justify-content:center;
+  gap:.65rem;
+}
+.wh-team {
+  background:linear-gradient(165deg,#671410 0%,#4e100e 55%,#300e0d 100%);
+  border:1px solid #d5ab54a8;
+  border-radius:.78rem;
+  box-shadow:inset 0 0 1rem #c436213d,0 .25rem .4rem #0004;
+  padding:.42rem .38rem .5rem;
+  min-width:0;
+}
+.wh-team b {display:block; font-size:.95rem; line-height:1.38; color:var(--gold); margin:.1rem 0 .5rem}
+.wh-team.wh-active,.wh-card.wh-active {
+  border-color:#ffe07c;
+  box-shadow:0 0 .68rem #e39b257a, inset 0 0 .85rem #ffd26123;
+}
+.wh-seat {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  height:2.55rem;
+  padding:0 .2rem;
+  border:1px solid #f1c48b37;
+  border-radius:.35rem;
+  background:linear-gradient(#240504aa,#340506b3);
+  box-shadow:inset 0 .2rem .28rem #0601016b;
+  font-size:1.3rem;
+  font-weight:700;
+  color:#e4bc65;
+}
+.wh-seat+.wh-seat {margin-top:.22rem}
+.wh-seat span {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wh-seat.wh-filled {
+  background:linear-gradient(#581610,#31070680);
+  color:#fff9e6;
+}
+.wh-prompt {
+  color:var(--muted);
+  font-weight:600;
+  font-size:1rem;
+}
+.wh-board #draw-spin {min-width:16rem;font-size:1.16rem;padding:.65rem 1.5rem}
+.wh-many .wh-seat {height:1.8rem; font-size:1.04rem}
+.wh-many .wh-team b {font-size:.92rem;margin:0 0 .25rem}
+.wh-teams:has(.wh-many) {gap:.6rem; padding:.7rem;}
+.wh-rewards {
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:.72rem;
+  padding:.2rem 1.3% .45rem;
+}
+.wh-cards {width:100%; height:100%; grid-template-rows:minmax(0,1fr)}
+.wh-card {
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  padding:.75rem .4rem;
+  gap:.42rem;
+  align-items:center;
+  justify-items:center;
+}
+.wh-card h3 {max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.34}
+.wh-info {max-width:100%; min-width:0}
+.wh-info > span {color:var(--cream);font-size:.92rem}
+.wh-card > button:not(.wh-dial) {font-size:1.03rem;min-width:65%;padding:.46rem .9rem}
+.wh-result {
+  display:flex;
+  align-items:center;
+  min-height:2.45rem;
+  color:var(--gold);
+  font-size:1.05rem;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.wh-key {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:auto;
+  flex-wrap:wrap;
+  gap:.4rem 1.5rem;
+  max-width:100%;
+  font-size:.98rem;
+  font-weight:600;
+}
+.wh-key>span {display:flex;align-items:center;gap:.45rem;overflow-wrap:anywhere}
+.wh-key svg {width:1.9rem; height:1.9rem; padding:.2rem; border-radius:50%;box-shadow:0 0 .2rem #ffe08d80}
+.wh-cards.wh-many {grid-template-rows:repeat(2,minmax(0,1fr))}
+.wh-many .wh-card {grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto auto; padding:.3rem;gap:.1rem}
+.wh-many .wh-dial {grid-column:1;grid-row:1 / 3}
+.wh-many .wh-info {align-self:end}
+.wh-many .wh-info h3 {font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+.wh-many .wh-info>span {font-size:.85rem}
+.wh-many .wh-card > button:not(.wh-dial), .wh-many .wh-result {font-size:.9rem;min-width:0; padding:.25rem .5rem; align-self:start}
+@container (height < 350px) {
+  .wh-board {gap:.6rem}
+  .wh-teams {gap:.6rem; padding:.7rem;}
+  .wh-many .wh-seat {height:1.45rem}
+  .wh-rewards {gap:.32rem}
+  .wh-card {gap:.15rem; padding:.38rem;}
+}
+@media (max-width:800px), (orientation:portrait) {
+  .wh-draw,.wh-rewards {height:auto;min-height:100%;padding:.5rem .3rem 1rem}
+  .wh-draw {grid-template-columns:1fr;grid-template-rows:auto auto;gap:.7rem;align-content:center}
+  .wh-draw .wh-dial {width:min(79vw,42vh);height:auto;aspect-ratio:600/620}
+  .wh-board {padding:0;gap:.6rem}
+  .wh-teams {gap:.65rem;padding:.6rem}
+  .wh-grid {gap:.4rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wh-seat,.wh-many .wh-seat {height:1.85rem;font-size:1.07rem}
+  .wh-team {padding:.25rem}
+  .wh-team b {margin-bottom:.2rem}
+  .wh-prompt {font-size:.94rem}
+  .wh-rewards,.wh-cards,.wh-cards.wh-many {grid-template-rows:auto}
+  .wh-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .wh-card,.wh-many .wh-card {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:.42rem}
+  .wh-card .wh-dial,.wh-many .wh-dial {grid-column:1;grid-row:2;height:auto;aspect-ratio:600/620}
+  .wh-card .wh-info h3 {font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+  .wh-card > button:not(.wh-dial),.wh-card .wh-result {font-size:.96rem;min-height:2.2rem;padding:.3rem .45rem}
+  .wh-key {font-size:.86rem;gap:.5rem;display:grid;grid-template-columns:1fr 1fr}
+  .wh-key svg {flex-shrink:0}
+}

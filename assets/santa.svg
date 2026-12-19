@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140">
+  <title>Waving Father Christmas</title>
+  <defs>
+    <radialGradient id="coat" cx=".35" cy=".2" r=".82">
+      <stop stop-color="#ff6154"/><stop offset=".24" stop-color="#ec2627"/><stop offset=".75" stop-color="#ae0719"/><stop offset="1" stop-color="#690214"/>
+    </radialGradient>
+    <radialGradient id="skin" cx=".48" cy=".38" r=".57">
+      <stop stop-color="#fff3c8"/><stop offset=".53" stop-color="#ffcca0"/><stop offset=".85" stop-color="#f39874"/><stop offset="1" stop-color="#c65946"/>
+    </radialGradient>
+    <radialGradient id="cheek">
+      <stop stop-color="#ec3c3b"/><stop offset="1" stop-color="#fc4747" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nose" cx=".42" cy=".26" r=".8">
+      <stop stop-color="#ffd59f"/><stop offset=".62" stop-color="#f88364"/><stop offset="1" stop-color="#c4453f"/>
+    </radialGradient>
+    <radialGradient id="fur" cx=".43" cy=".28" r=".75">
+      <stop stop-color="#fffef0"/><stop offset=".55" stop-color="#fffaf0"/><stop offset=".85" stop-color="#dedbe1"/><stop offset="1" stop-color="#aba8b6"/>
+    </radialGradient>
+    <radialGradient id="beard" cx=".46" cy=".47" r=".53">
+      <stop stop-color="#fffaf1"/><stop offset=".72" stop-color="#fffcf4"/><stop offset=".94" stop-color="#e3e3ed"/><stop offset="1" stop-color="#b9bfd2"/>
+    </radialGradient>
+    <linearGradient id="belt" x2="0" y2="1">
+      <stop stop-color="#28131c"/><stop offset=".35" stop-color="#583133"/><stop offset="1" stop-color="#190d17"/>
+    </linearGradient>
+    <linearGradient id="buckle" x2=".24" y2="1">
+      <stop stop-color="#fff7a6"/><stop offset=".52" stop-color="#ffcb4b"/><stop offset="1" stop-color="#d8801d"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 97 Q21 103 20 123 Q25 135 45 131 Z" fill="url(#coat)" stroke="#680619"/>
+    <path d="M87 80 Q113 98 127 63 L143 75 C134 96 114 116 93 111 Z" fill="url(#coat)" stroke="#710718"/>
+    <path d="M94 86 Q113 93 124 78" stroke="#f25544" stroke-width="2.5" fill="none"/>
+    <path d="M124 68 C114 64 113 53 116 51 Q120 47 125 54 L121 41 C119 32 125 29 130 37 Q132 26 139 33 Q144 27 148 39 Q155 39 155 48 Q156 64 142 75Z" fill="url(#coat)" stroke="#720113"/>
+    <path d="M121 61 Q118 57 119 54 M125 42 Q123 34 127 37 M133 38 Q133 34 135 34 M143 38 Q142 35 144 36" stroke="#ff9170" fill="none" stroke-width="1.8"/>
+    <path d="M123 62 Q118 61 116 66 Q111 70 115 74 Q113 79 120 80 Q121 85 127 84 Q129 90 136 86 Q145 87 144 79 Q149 71 140 70 Q139 65 134 66 Q129 60 123 62Z" fill="url(#fur)"/>
+    <path d="M33 87 Q67 68 94 87 Q113 96 110 133 Q68 138 26 133 Q22 111 33 87" fill="url(#coat)" stroke="#8c0412"/>
+    <path d="M65 107 H78 V135 H65Z" fill="url(#fur)"/>
+    <path d="M25 117 Q70 123 110 117 L111 129 Q69 134 25 129Z" fill="url(#belt)"/>
+    <rect x="61" y="118" width="20" height="15" rx="3" fill="url(#belt)" stroke="#792625" stroke-width="5"/>
+    <rect x="61" y="117" width="20" height="15" rx="3" fill="url(#belt)" stroke="url(#buckle)" stroke-width="3.5"/>
+    <path d="M72 124.5 H81" stroke="#ffcf51" stroke-width="2"/>
+    <g transform="rotate(-6 70 65)">
+      <path d="M36 50 Q21 56 24 72 Q18 81 27 87 Q24 100 38 101 Q40 110 51 108 Q54 115 62 114 Q69 122 77 115 Q84 117 90 108 Q103 108 104 97 Q118 94 114 82 Q123 74 114 63 Q114 48 103 43Z" fill="url(#beard)"/>
+      <circle cx="34" cy="68" r="10" fill="url(#skin)"/><circle cx="106" cy="68" r="10" fill="url(#skin)"/>
+      <path d="M40 43 C22 69 44 89 66 91 C97 96 114 69 99 42Z" fill="url(#skin)"/>
+      <ellipse cx="46" cy="70" rx="13" ry="11" fill="url(#cheek)"/>
+      <ellipse cx="93" cy="70" rx="13" ry="11" fill="url(#cheek)"/>
+      <path d="M41 69 Q44 67 47 68 M92 68 Q95 67 98 69" fill="none" stroke="#ae5247" stroke-width="2"/>
+      <g fill="#382025">
+        <ellipse cx="53" cy="62" rx="3.7" ry="5.8"/><ellipse cx="85" cy="62" rx="3.7" ry="5.8"/>
+      </g>
+      <g fill="white"><circle cx="54" cy="60" r="1.5"/><circle cx="86" cy="60" r="1.5"/></g>
+      <path d="M42 54 Q51 41 59 51 Q60 57 54 54 Q49 52 42 57Z M96 54 Q87 41 79 51 Q77 57 84 54 Q90 52 96 57Z" fill="url(#fur)"/>
+      <path d="M52 80 Q69 75 87 80 Q71 109 52 80" fill="#681423"/>
+      <path d="M59 89 Q68 83 79 89 Q70 99 59 89Z" fill="#fc6463"/>
+      <path d="M68 74 C59 64 49 81 35 74 Q38 83 45 85 Q56 92 69 80 Q84 93 93 85 Q101 81 104 74 C92 81 78 64 68 74" fill="url(#fur)"/>
+      <ellipse cx="69" cy="70" rx="11" ry="7.5" fill="url(#nose)"/>
+      <ellipse cx="66" cy="67" rx="3" ry="1.5" fill="#fff5ce" opacity=".8"/>
+      <path d="M29 40 C28 23 37 8 61 7 C86 6 101 17 105 41 L42 47 Q25 37 16 53 C12 26 26 17 42 15" fill="url(#coat)" stroke="#880516"/>
+      <path d="M17 48 Q24 21 47 18 Q32 27 32 43Z" fill="#880110"/>
+      <path d="M36 28 Q58 1 88 20" fill="none" stroke="#ffb28c" opacity=".48" stroke-width="3"/>
+      <path d="M30 35 Q32 28 40 30 Q43 24 52 27 Q56 22 63 25 Q69 20 79 25 Q87 22 93 28 Q102 26 104 34 Q114 35 110 45 Q113 56 102 55 Q91 46 69 45 Q51 44 37 54 Q25 57 26 46 Q22 40 30 35Z" fill="url(#fur)"/>
+      <path d="M31 39 Q55 19 98 34" stroke="white" opacity=".88" stroke-width="2" fill="none"/>
+      <path d="M12 43 Q4 45 7 53 Q2 59 11 63 Q16 70 22 64 Q30 63 27 54 Q30 47 22 46 Q17 38 12 43Z" fill="url(#fur)"/>
+    </g>
+  </g>
+</svg>

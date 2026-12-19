@@ -1,3 +1,42 @@
- # Christmas Championship 2026
+# Christmas Championship 2026 — v3.0.0
 
-Website release v3.0.0.
+Bilingual English / Arabic, TV-oriented, local-first Christmas tournament. All runtime assets are local; no install, build, or network connection required for the host games.
+
+## Launch
+
+1. Extract the ZIP and open the `championship-repo` folder.
+2. Run `python -m http.server 8000` (on Windows, `py -m http.server 8000` also works).
+3. Open http://localhost:8000. Alternatively open `index.html` directly, but storage and audio behavior may differ by browser.
+4. Open Settings (gear) to edit the roster, number of teams, reward names and odds, game settings, sound, and motion. Start the team draw.
+
+For GitHub Pages, publish this repository to your GitHub account, then select **Settings > Pages > Deploy from a branch > main / (root)**. Open the published HTTPS address on the TV. No external deployment was performed for you.
+
+Quick isolated demos: `?demo=1` (Fear Pong), `?demo=2` (Perfect Split), `?demo=3` (Second Matching), `?demo=4` (Reversed Song), `?demo=1&rewards` (reward wheels), `?demo=5&podium` (sample finale). Demo mode never writes your real save.
+
+## Rules and changes
+
+- All names are displayed on the wheel. The initial four draws prioritize Fadi, Charbel, Rodin and Ricardo if present, with randomized order. This separates them across four teams; fewer teams cannot guarantee separation. The last remaining name is assigned automatically. Team slots are filled row by row.
+- The scoreboard sorts teams by total points, highest first, with draw order breaking equal scores on the display. For four teams, points are 100, 80, 60 and 40. Shared places receive averaged points; the point range is scaled for other team counts.
+- Fear Pong includes coin tossing, brackets for four teams, cup hits, misses, alternating players, undo and last-cup rebuttals. This game uses four teams.
+- Perfect Split ranks relative weight error, with configurable rounds. Second Matching ranks absolute time error, with a large blind-click timer. Tie options: share points or play a further round.
+- Reward wheels use ten equal segments, with stable reward colors and rank-dependent odds (80/70/60/50% default win odds). Each team spins once per game.
+- Finale includes podium, overall tie challenge, and per-player statistics.
+- Reversed Song uses locally selected audio files, random non-overlapping 5–10 second clips (shorter at the end if needed), all-team answer reveal and extra songs for ties. Phone submission is not connected yet. Use the host interface for manual team submissions.
+
+## Saves and resets
+
+Game actions auto-save to the current browser's localStorage. Settings has TXT export/import for a portable JSON backup. A GitHub Pages static site cannot write directly to a server TXT file. Reset Game removes that game's scores, statistics, prizes and state. Reset All starts a clean tournament, preserving the roster and customization, and replaces the local save; older separately exported backup files cannot be removed by a website. Audio files are not included in the save; reselect the same files after reload. v3 uses a fresh save schema; older builds are not automatically migrated.
+
+## Firebase / phone answers (next step)
+
+To connect remote phones securely, provide:
+1. A Firebase project with a registered Web app and its public web configuration, including `databaseURL`.
+2. A Realtime Database created in locked mode and Authentication enabled (anonymous sign-in for players, a separate authenticated host account).
+3. Your intended GitHub Pages URL or other hosting origin.
+4. Around 20 authorized audio files and their intended song titles.
+
+Do not send account passwords, private keys or service-account credentials. The app still needs session joining, host authorization, database security rules and synchronization before remote phones can be used. No Firebase credentials are required for local play.
+
+## Version history and checks
+
+The ZIP includes `.git` with the original import and revision commits. Run `git log --oneline` or `git tag` to inspect versions. `npm test` performs mocked-browser tests for core scoring, drawing, persistence, precision and Fear Pong. No dependencies are required. Revised screens were also checked in a desktop browser, including wheels, coin toss, precision inputs, blind-click timer, and finale. Actual TV hardware, mobile remote play, a complete live tournament and real song files still need validation.

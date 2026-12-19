@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180" viewBox="0 0 300 180">
+<title>Evergreen boughs and red baubles</title>
+<defs>
+<linearGradient id="gold" x2=".6" y2="1">
+<stop offset="0%" stop-color="#a65717"/>
+<stop offset="25%" stop-color="#fff5aa"/>
+<stop offset="50%" stop-color="#e59d25"/>
+<stop offset="75%" stop-color="#ffde79"/>
+<stop offset="100%" stop-color="#985108"/>
+</linearGradient>
+<radialGradient id="ruby" cx=".32" cy=".2" r=".84">
+<stop offset="0%" stop-color="#ffdcc0"/>
+<stop offset="20%" stop-color="#ff352e"/>
+<stop offset="40%" stop-color="#d70308"/>
+<stop offset="60%" stop-color="#900012"/>
+<stop offset="80%" stop-color="#51010a"/>
+<stop offset="100%" stop-color="#f9422d"/>
+</radialGradient>
+<radialGradient id="honey" cx=".32" cy=".2" r=".84">
+<stop offset="0%" stop-color="#fffce3"/>
+<stop offset="20%" stop-color="#fff18e"/>
+<stop offset="40%" stop-color="#ffcc34"/>
+<stop offset="60%" stop-color="#db6b0f"/>
+<stop offset="80%" stop-color="#934001"/>
+<stop offset="100%" stop-color="#ffbc28"/>
+</radialGradient>
+<radialGradient id="aura">
+<stop stop-color="#fffcef"/>
+<stop offset=".1" stop-color="#fff18a" stop-opacity=".85"/>
+<stop offset=".4" stop-color="#ffc334" stop-opacity=".32"/>
+<stop offset="1" stop-color="#ff6800" stop-opacity="0"/>
+</radialGradient>
+<g id="shine">
+<circle r="38" fill="url(#aura)"/>
+<path d="M0 -27 L1 -2 L24 0 L1 2 L0 27 L-1 2 L-24 0 L-1 -2Z" fill="#ffffcd"/>
+<circle r="3" fill="#ffffed"/>
+</g>
+<g id="bulb">
+<circle r="16" fill="url(#aura)"/>
+<circle r="3.3" fill="#fff5a8"/>
+<circle r="2" fill="#fff"/>
+</g>
+<g id="bauble">
+<path d="M-6 -23V-31H6V-23Z" fill="url(#gold)"/>
+<circle cx="0" cy="-32" r="3" stroke="#fddc77" fill="none" stroke-width="2"/>
+<circle r="25" fill="url(#ruby)" stroke="#ff9e42" stroke-width=".6"/>
+<path d="M-21 -10Q-12 -26 1 -21 Q-8 -17 -11 -9Z" fill="#fff4dd" opacity=".8"/>
+<path d="M-14 16 Q0 26 13 14" stroke="#fd914b" stroke-width="1.5" fill="none" opacity=".68"/>
+</g>
+<g id="fir">
+<path d="M0 0H78" stroke="#0a301e" stroke-width="3"/>
+<path fill="#11492c" d="M0 0 q14 4 21 15 l-19 -15ZM18 0 q14 6 22 25 l-20 -25Z"/>
+<path fill="#0a301e" d="M14 0 q16 4 24 14 l-22 -14ZM18 0 q18 -7 28 -27 l-26 27ZM37 0 q14 -6 21 -25 l-19 25ZM37 0 q10 4 16 16 l-14 -16ZM46 0 q13 -4 20 -17 l-18 17ZM55 0 q11 5 17 21 l-15 -21ZM64 0 q5 -3 8 -10 l-6 10ZM73 0 q3 -1 4 -6 l-2 6Z"/>
+<path fill="#176442" d="M0 0 q11 -4 17 -15 l-15 15ZM5 0 q18 7 28 28 l-26 -28ZM9 0 q18 -5 28 -22 l-26 22ZM14 0 q19 -7 29 -27 l-27 27ZM23 0 q17 6 26 25 l-24 -25ZM28 0 q20 6 30 23 l-28 -23ZM32 0 q12 -3 18 -13 l-16 13ZM32 0 q18 3 27 13 l-25 -13ZM41 0 q18 4 28 14 l-26 -14ZM50 0 q10 4 16 16 l-14 -16ZM55 0 q9 -3 14 -12 l-12 12ZM69 0 q5 -2 8 -6 l-6 6ZM73 0 q2 1 3 4 l-1 -4Z"/>
+<path fill="#266c45" d="M5 0 q11 -5 17 -19 l-15 19ZM23 0 q15 -3 23 -11 l-21 11ZM28 0 q17 -5 26 -21 l-24 21ZM50 0 q13 -6 20 -25 l-18 25ZM60 0 q10 5 15 18 l-13 -18ZM69 0 q3 1 5 4 l-3 -4Z"/>
+<path fill="#368354" d="M9 0 q11 3 17 13 l-15 -13ZM41 0 q19 -4 29 -17 l-27 17ZM46 0 q11 7 17 28 l-15 -28ZM60 0 q10 -3 15 -11 l-13 11ZM64 0 q8 3 12 11 l-10 -11Z"/>
+</g>
+<g id="fir2">
+<path d="M0 0H78" stroke="#144526" stroke-width="3"/>
+<path fill="#376c30" d="M28 0 q20 6 30 24 l-28 -24ZM37 0 q15 -6 23 -23 l-21 23ZM46 0 q18 4 27 15 l-25 -15ZM50 0 q14 5 22 21 l-20 -21ZM55 0 q12 -4 18 -17 l-16 17Z"/>
+<path fill="#144526" d="M0 0 q19 -6 29 -25 l-27 25ZM0 0 q15 4 23 16 l-21 -16ZM5 0 q14 4 22 17 l-20 -17ZM14 0 q19 -4 29 -18 l-27 18ZM18 0 q10 -7 16 -27 l-14 27ZM32 0 q14 6 22 22 l-20 -22ZM50 0 q13 -7 20 -27 l-18 27ZM55 0 q8 3 13 12 l-11 -12ZM64 0 q8 -2 12 -10 l-10 10ZM69 0 q3 1 5 6 l-3 -6Z"/>
+<path fill="#498149" d="M9 0 q17 -5 26 -21 l-24 21ZM9 0 q12 5 19 21 l-17 -21ZM14 0 q20 7 30 27 l-28 -27ZM28 0 q13 -3 20 -12 l-18 12ZM46 0 q15 -3 23 -12 l-21 12ZM60 0 q9 -3 14 -12 l-12 12ZM60 0 q10 5 15 20 l-13 -20ZM64 0 q8 4 13 15 l-11 -15ZM69 0 q5 -2 8 -8 l-6 8ZM73 0 q2 -1 3 -3 l-1 3Z"/>
+<path fill="#3a844f" d="M5 0 q10 -4 15 -18 l-13 18ZM23 0 q17 -7 26 -28 l-24 28ZM23 0 q16 4 24 16 l-22 -16ZM32 0 q13 -5 20 -21 l-18 21ZM41 0 q16 7 25 28 l-23 -28ZM73 0 q3 1 4 5 l-2 -5Z"/>
+<path fill="#1e5334" d="M18 0 q15 5 23 20 l-21 -20ZM37 0 q17 6 26 25 l-24 -25ZM41 0 q15 -6 23 -24 l-21 24Z"/>
+</g>
+</defs>
+<path d="M-3 -2 L263 -4 Q179 18 153 38 T78 68 Q21 82 -2 124Z" fill="#051d14"/>
+<use href="#fir" transform="translate(5 5) rotate(85) scale(1.35)"/>
+<use href="#fir2" transform="translate(13 38) rotate(77) scale(1.2)"/>
+<use href="#fir" transform="translate(15 63) rotate(103) scale(0.82)"/>
+<use href="#fir" transform="translate(11 10) rotate(57) scale(1.25)"/>
+<use href="#fir2" transform="translate(42 53) rotate(60) scale(0.75)"/>
+<use href="#fir" transform="translate(50 15) rotate(37) scale(1.1)"/>
+<use href="#fir2" transform="translate(95 18) rotate(34) scale(0.93)"/>
+<use href="#fir2" transform="translate(130 5) rotate(28) scale(0.98)"/>
+<use href="#fir" transform="translate(190 0) rotate(25) scale(0.77)"/>
+<use href="#fir2" transform="translate(191 2) rotate(6) scale(1.33)"/>
+<use href="#fir2" transform="translate(222 0) rotate(25) scale(0.75)"/>
+<use href="#fir2" transform="translate(166 15) rotate(61) scale(0.64)"/>
+<use href="#fir2" transform="translate(18 10) rotate(29) scale(1.4)"/>
+<use href="#fir" transform="translate(67 3) rotate(33) scale(1.51)"/>
+<use href="#fir" transform="translate(115 0) rotate(18) scale(1.3)"/>
+<use href="#fir" transform="translate(155 0) rotate(53) scale(0.77)"/>
+<use href="#fir2" transform="translate(19 3) rotate(87) scale(1.14)"/>
+<use href="#fir" transform="translate(0 16) rotate(36) scale(1.01)"/>
+<use href="#fir" transform="translate(75 11) rotate(48) scale(1.08)"/>
+<use href="#fir" transform="translate(11 20) rotate(78) scale(0.95)"/>
+<use href="#fir2" transform="translate(34 0) rotate(37) scale(1.02)"/>
+<use href="#fir" transform="translate(96 3) rotate(20) scale(1.03)"/>
+<use href="#fir" transform="translate(134 2) rotate(13) scale(1.35)"/>
+<use href="#fir2" transform="translate(159 3) rotate(35) scale(0.93)"/>
+<use href="#fir2" transform="translate(29 7) rotate(10) scale(1.27)"/>
+<use href="#fir" transform="translate(11 2) rotate(49) scale(0.97)"/>
+<use href="#fir" transform="translate(2 4) rotate(82) scale(1.2)"/>
+<use href="#fir" transform="translate(84 1) rotate(18) scale(1.65)"/>
+<use href="#fir" transform="translate(195 2) rotate(14) scale(0.91)"/>
+<use href="#fir2" transform="translate(60 5) rotate(21) scale(1.23)"/>
+<path d="M114 44 V103 M218 25 V42" fill="none" stroke="url(#gold)" stroke-width="1.7"/>
+<use href="#bauble" transform="translate(114 125) rotate(0) scale(1.05)"/>
+<use href="#bauble" transform="translate(218 58) rotate(0) scale(0.62)"/>
+<path d="M15 102 Q63 95 94 48 Q139 80 192 39 Q225 32 257 15" fill="none" stroke="#d6b159" stroke-width=".85"/>
+<use href="#bulb" transform="translate(27 99) rotate(0) scale(0.92)"/>
+<use href="#bulb" transform="translate(70 76) rotate(0) scale(0.92)"/>
+<use href="#bulb" transform="translate(94 48) rotate(0) scale(0.92)"/>
+<use href="#bulb" transform="translate(136 61) rotate(0) scale(0.92)"/>
+<use href="#bulb" transform="translate(155 58) rotate(0) scale(0.92)"/>
+<use href="#bulb" transform="translate(190 41) rotate(0) scale(0.92)"/>
+<use href="#bulb" transform="translate(245 21) rotate(0) scale(0.92)"/>
+<use href="#shine" transform="translate(46 92) rotate(0) scale(1.2)"/>
+<use href="#shine" transform="translate(184 46) rotate(0) scale(0.85)"/>
+<use href="#shine" transform="translate(102 109) rotate(0) scale(0.55)"/>
+<use href="#shine" transform="translate(253 16) rotate(0) scale(0.6)"/>
+</svg>

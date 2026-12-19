@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041b12">
+<title>Christmas Championship 2026</title>
+<link rel="icon" href="assets/tree.svg">
+<link rel="stylesheet" href="src/shell.css">
+<link rel="stylesheet" href="src/wheels.css">
+<link rel="stylesheet" href="src/pong.css">
+<link rel="stylesheet" href="src/precision.css">
+<link rel="stylesheet" href="src/music.css">
+<link rel="stylesheet" href="src/finale.css">
+</head>
+<body>
+<div id="set" aria-hidden="true">
+ <img class="pine" src="assets/pine.svg" alt=""><img class="pine mirror" src="assets/pine.svg" alt="">
+ <img class="santa" src="assets/santa.svg" alt=""><img class="santa mirror" src="assets/santa.svg" alt="">
+ <img class="tree" src="assets/tree.svg" alt=""><img class="tree mirror" src="assets/tree.svg" alt="">
+ <div id="sparks"></div>
+</div>
+<header id="mast">
+ <div class="top-tools"><button class="bare utility" id="mute" onclick="toggleSound()" aria-label="Sound · الصوت"></button>
+ <button class="bare utility" aria-label="Fullscreen · ملء الشاشة" onclick="fullScreen()"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+ <div class="brand"><h1>Christmas Championship 2026</h1><span lang="ar" dir="rtl">بطولة عيد الميلاد 2026</span></div>
+ <div class="top-tools right"><span id="save-alert" role="status"></span>
+ <button class="bare utility" id="settings" onclick="settings()" aria-label="Settings · الإعدادات" title="Settings · الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="m9 4 1-2h4l1 2 2 1 2-.3 2 3.6-1.6 1.8v3.8l1.6 1.8-2 3.6-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3-2-3.6 1.6-1.8v-3.8L3 8.3l2-3.6L7 5z"/></svg></button></div>
+</header>
+<nav id="tabs" aria-label="Games · الألعاب"></nav>
+<div id="rail"></div>
+<main id="stage"></main>
+<footer id="scores" aria-label="Standings · الترتيب"></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" class="panel"><button class="bare dismiss" aria-label="Close · إغلاق" onclick="closeModal()">×</button><div id="dialog-body"></div></dialog>
+<script src="src/app.js"></script>
+<script src="src/settings.js"></script>
+<script src="src/wheels.js"></script>
+<script src="src/pong.js"></script>
+<script src="src/precision.js"></script>
+<script src="src/music.js"></script>
+<script src="src/finale.js"></script>
+<script>boot()</script>
+</body></html>

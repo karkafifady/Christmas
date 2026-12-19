@@ -1,0 +1,115 @@
+/* Host music deck */
+.mu {
+  display:grid;
+  grid-template-columns:20% minmax(0,1fr) 24%;
+  align-items:center;
+  gap:3%;
+  width:100%;
+  height:100%;
+  padding:0 2%;
+  text-align:center;
+}
+.mu h2 { font-size:clamp(1.35rem,6.1cqh,1.95rem) }
+.mu h3 { font-weight:700; font-size:1.04rem }
+.mu-library,.mu-center,.mu-answers { display:flex; flex-direction:column; min-width:0; align-items:center; justify-content:center }
+.mu-library { height:100%; gap:2.4cqh }
+.mu-info { width:100%; padding:2cqh 1rem }
+.mu-info hr { height:1px; border:none; background:linear-gradient(90deg, transparent,#d6b054aa,transparent); margin:1.8cqh 0 }
+.mu-info strong { display:block; font-size:1.45rem; margin-top:.22rem; font-variant-numeric:tabular-nums }
+.mu-cans { display:block; height:23cqh; max-width:100%; filter:drop-shadow(0 .3rem .28rem #0009) }
+.mu .mu-load { font-size:.93rem; padding:.53rem }
+.mu-center { height:100%; gap:4cqh }
+.mu-deck { display:flex; gap:5%; align-items:center; width:100% }
+.mu .mu-play {
+  display:grid; place-items:center;
+  flex:0 0 15%; aspect-ratio:1/1; padding:0;
+  background:radial-gradient(circle at 50% 0%, #4f584a,#152020 35%,#09110e 62%,#020605);
+  border-radius:50%;
+  border:.17rem solid #ffdc72;
+  box-shadow:inset 0 0 .45rem #fcae46da, 0 0 .35rem #ffce4d9c,0 0 1.6rem #ffa93036,0 .3rem .6rem #000;
+}
+.mu .mu-play span {
+  width:43%; height:53%;
+  background:linear-gradient(175deg,#fff9bd,#f9c532 45%,#ad5b13 98%);
+  clip-path:polygon(10% 0%,100% 50%,10% 100%);
+}
+.mu .mu-play:hover { filter:brightness(1.35) }
+.mu .mu-play.playing span { clip-path:polygon(5% 7%,95% 7%,95% 93%,5% 93%) }
+.mu-signal { flex:1; min-width:0 }
+.mu-signal svg {
+  display:block;
+  width:100%;
+  height:26cqh;
+  background:radial-gradient(ellipse 52% 21% at 50% 50%, #be242c99,transparent);
+  color:#ffc7c6;
+  fill:#fff6e3;
+  filter:drop-shadow(0 0 2px #ff2424) drop-shadow(0 0 6px #f7343e) drop-shadow(0 0 8px #f9304096);
+}
+.mu-time { font-variant-numeric:tabular-nums; display:flex; align-items:center; font-size:.88rem; font-weight:bold; gap:.68rem; margin-top:1.5cqh }
+.mu-time meter { flex:1; height:.66rem; min-width:0; background:#fff8eb; border:none; border-radius:1em; overflow:hidden }
+.mu-time meter::-webkit-meter-bar { height:100%; background:#fff8eb; border:none }
+.mu-time meter::-webkit-meter-optimum-value { background:linear-gradient(0deg,#cf1f2c,#ff675e) }
+.mu-time meter::-moz-meter-bar { background:#ee3942 }
+.mu-status {
+  overflow:hidden;
+  max-width:100%;
+  width:100%;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:1.06rem;
+  font-weight:700;
+  padding:.72rem .8rem;
+  border:.06rem solid #d5ab50;
+  border-radius:.98rem;
+  background:linear-gradient(#6f1919df,#431112f0);
+  box-shadow:inset 0 .18rem .6rem #d4513f44,0 .18rem .58rem #0007;
+}
+.mu-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem }
+.mu-answers { align-items:stretch; max-height:94%; padding:1rem 1.1rem; text-align:center }
+.mu-answers small { color:var(--muted); font-size:.89rem; display:block; margin-top:.55rem }
+.mu-rows { overflow:auto; min-height:0; margin-top:.55rem }
+.mu .mu-team,.mu .mu-team:disabled {
+  display:grid;
+  width:100%;
+  grid-template-columns:minmax(0,1fr) 1.5em 1em;
+  gap:.25rem;
+  align-items:center;
+  text-align:left;
+  padding:.49rem .1rem;
+  color:var(--cream);
+  border:0;
+  border-top:1px solid #e6b45845;
+  border-radius:0;
+  background:none;
+  font-size:1rem;
+  line-height:1.22;
+  opacity:1;
+  filter:none;
+}
+.mu-team strong { overflow-wrap:anywhere; display:block }
+.mu-team small { display:block; margin:.1rem 0 0; font-size:.85em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.mu-team b { text-align:center; font-size:.95em; color:var(--gold) }
+.mu-symbol { color:#ffe388; font-size:1.48em; line-height:1; text-align:center }
+.mu-symbol.good { color:#98e96c; text-shadow:0 0 .45em #3cad55aa }
+.mu-symbol.bad { color:#ff7879 }
+.mu .mu-team:enabled { color:var(--gold); cursor:pointer }
+.mu .mu-team:enabled:hover { background:#ffd9711a; color:white }
+.mu-pick { display:grid; gap:1rem; text-align:center; width:100%; min-width:0 }
+.mu-pick select { width:100%; min-width:0; max-width:100% }
+@media (max-width:800px), (orientation:portrait) {
+  .mu { height:auto; display:flex; flex-direction:column; gap:1.1rem; padding:.5rem 1rem 1rem }
+  .mu-library { order:1; width:100%; display:flex; height:auto; flex-direction:row; gap:.5rem }
+  .mu-info { display:flex; align-items:center; gap:.65rem; padding:.5rem; justify-content:space-evenly; flex:1 }
+  .mu-info strong,.mu-info h3 { font-size:1rem; margin:0 }
+  .mu-info hr,.mu-cans { display:none }
+  .mu-center { order:0; width:100%; gap:.75rem; height:auto }
+  .mu-signal svg { height:14vh }
+  .mu-answers { order:2; width:100%; padding:.7rem 1rem }
+  .mu .mu-team { min-height:3rem }
+  .mu-actions { gap:.28rem }
+}
+@media (max-width:480px) {
+  .mu-library { flex-direction:column }
+  .mu-info { padding:.65rem }
+  .mu .mu-load { width:100% }
+}

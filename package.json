@@ -1,0 +1,9 @@
+{
+  "name": "christmas-championship",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 scripts/serve.py",
+    "test": "node tests/smoke.cjs && node tests/pong.cjs"
+  }
+}
