@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {HOST_UID,TEST_UID,BASE,TEST_BASE,hostScope,inviteCode,parseInvite} from '../src/account-config.mjs';
+assert.equal(hostScope(HOST_UID).preset,true);assert.equal(hostScope(TEST_UID).preset,false);assert.equal(hostScope('other'),null);
+const key='a'.repeat(32);
+assert.deepEqual(parseInvite(key),{base:BASE,key,code:key});
+assert.deepEqual(parseInvite('https://example.com/player.html#'+inviteCode('test',key)),{base:TEST_BASE,key,code:'test-'+key});
+assert.equal(parseInvite('anything-'+key),null);
+const rules=JSON.parse(fs.readFileSync(new URL('../database.rules.json',import.meta.url))).rules;
+assert.equal(rules[BASE]['.write'],"auth != null && auth.uid === '"+HOST_UID+"'");
+assert.equal(rules[TEST_BASE]['.write'],"auth != null && auth.uid === '"+TEST_UID+"'");
+assert.equal(rules[TEST_BASE]['.read'],rules[TEST_BASE]['.write']);
+assert.equal(JSON.stringify(rules[TEST_BASE].invites).includes('christmas2026/invites'),false);
+assert.equal(JSON.stringify(rules[TEST_BASE].invites).includes('christmas2026_test/invites'),true);
+console.log('Account mapping, separate security rule scopes and phone code routing passed');

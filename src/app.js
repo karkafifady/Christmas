@@ -4,13 +4,13 @@ const games=['pong','split','timing','song'], pages=['teams',...games,'finale'],
 const names=['Fadi','Charbel','Rodin','Ricardo','Katia','Dany','Rita','Roger'];
 const defaultConfig=()=>({counts:[[4,3,1,2],[4,2,1,3],[3,2,1,4],[3,1,1,5]],labels:[['Chocolate','شوكولا'],['Candy','حلوى'],['Mystery gift','هدية مفاجأة'],['Try next time','حظ أوفر']],rounds:2,questions:10,tie:'ask',muted:false,volume:.65,motion:true});
 const fresh=(players=names,count=4,config=defaultConfig())=>({version:3,tournamentId:Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join(''),players:[...players],teams:Array.from({length:count},()=>[]),draw:[],results:{},stats:Object.fromEntries(games.map(g=>[g,[]])),prizes:{},events:[],config:JSON.parse(JSON.stringify(config)),pong:null,split:null,timing:null,song:null,finale:null});
-const storageKey='christmas26-v3', oldKeys=['christmas26','christmas26-v2'], demo=new URLSearchParams(location.search).has('demo');
+const storageKey='christmas26-v3';let activeStorageKey=storageKey;const oldKeys=['christmas26','christmas26-v2'], demo=new URLSearchParams(location.search).has('demo');
 let s=fresh(),page='teams',sub='game',busy=false,activeModule=null,toastTimer,confirmCallback=null,saveFailed=false;
 function rand(n){if(!Number.isInteger(n)||n<1)throw Error('Invalid random range');const a=new Uint32Array(1),lim=2**32-2**32%n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function team(i){return s.teams[i]?.map(esc).join(' &amp; ')||esc('Team '+(i+1))}
 function reduced(){return s.config.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches}
-function save(){try{if(!demo)localStorage.setItem(storageKey,JSON.stringify(s));saveFailed=false}catch(e){saveFailed=true}if($('save-alert'))$('save-alert').innerHTML=saveFailed?bi('Save failed','تعذر الحفظ'):'';window.Cloud?.changed?.();return !saveFailed}
+function save(){try{if(!demo)localStorage.setItem(activeStorageKey,JSON.stringify(s));saveFailed=false}catch(e){saveFailed=true}if($('save-alert'))$('save-alert').innerHTML=saveFailed?bi('Save failed','تعذر الحفظ'):'';window.Cloud?.changed?.();return !saveFailed}
 function record(game,action,data={}){s.events.push({game,action,data:JSON.parse(JSON.stringify(data)),time:new Date().toISOString()});save()}
 function ranksValid(groups,n){return Array.isArray(groups)&&groups.length>0&&groups.every(g=>Array.isArray(g)&&g.length&&g.every(i=>Number.isInteger(i)&&i>=0&&i<n))&&groups.flat().length===n&&new Set(groups.flat()).size===n}
 function rankPoints(rank,n){return 100-60*rank/(n-1)}

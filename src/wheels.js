@@ -159,7 +159,7 @@
   function presetEligible(){return s.teams.length===4&&s.players.length===8&&Object.entries(pairings).flat().every(n=>s.players.includes(n))}
   function presetActive(){return !demo&&window.Cloud?.presetAllowed?.()&&presetEligible()}
   function presetConflict(){return presetActive()&&s.teams.some(t=>t.length&&!pairings[t[0]]||t.length>1&&pairings[t[0]]!==t[1])}
-  function drawMode(){if(presetActive())return 'preset';return s.drawMode||'random'}
+  function drawMode(){if(window.Cloud?.isTest?.())return 'random';if(presetActive())return 'preset';return s.drawMode||'random'}
   function restartPreset(){if(!presetActive())return;resetAll()}
 
   function draw() {

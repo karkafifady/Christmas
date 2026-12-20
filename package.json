@@ -1,9 +1,9 @@
 {
   "name": "christmas-championship",
-  "version": "3.2.2",
+  "version": "3.3.0",
   "private": true,
   "scripts": {
     "dev": "python3 scripts/serve.py",
-    "test": "node tests/smoke.cjs && node tests/pong.cjs && node tests/cloud.cjs && node tests/catalog.mjs && node tests/cloud-flow.cjs && node tests/song-admin.mjs"
+    "test": "node tests/smoke.cjs && node tests/pong.cjs && node tests/cloud.cjs && node tests/catalog.mjs && node tests/cloud-flow.cjs && node tests/song-admin.mjs && node tests/accounts.mjs"
   }
 }
