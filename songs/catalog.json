@@ -58,5 +58,11 @@
     "en": "Asaa'b Kilmi",
     "ar": "اصعب كلمة - معين شريف",
     "path": "songs/audio/09b555e68cf6ebc01e5b7bd5.mp3"
+  },
+  {
+    "id": "56b69cfd270e036ef94b434d",
+    "en": "Ziad Bourji - Shou Helou",
+    "ar": "شو حلو",
+    "path": "songs/audio/56b69cfd270e036ef94b434d.mp3"
   }
 ]
