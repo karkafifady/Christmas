@@ -157,14 +157,19 @@
 
   const pairings={Fadi:'Dany',Rodin:'Katia',Ricardo:'Rita',Charbel:'Roger'};
   function presetEligible(){return s.teams.length===4&&s.players.length===8&&Object.entries(pairings).flat().every(n=>s.players.includes(n))}
-  function drawMode(){return s.drawMode||(s.draw.length?'random':window.Cloud?.presetAllowed?.()&&presetEligible()?'preset':'random')}
+  function presetActive(){return !demo&&window.Cloud?.presetAllowed?.()&&presetEligible()}
+  function presetConflict(){return presetActive()&&s.teams.some(t=>t.length&&!pairings[t[0]]||t.length>1&&pairings[t[0]]!==t[1])}
+  function drawMode(){if(presetActive())return 'preset';return s.drawMode||'random'}
+  function restartPreset(){if(!presetActive())return;resetAll()}
+
   function draw() {
-    if (busy || page!=='teams') return;
+    if (busy || page!=='teams'||window.Cloud?.drawBlocked?.()) return;
+    if(presetConflict()){restartPreset();return}
     const names = remaining();
     if (!names.length) return;
     const seeded = names.filter(priority);
     const eligible = seeded.length ? seeded : names;
-    s.drawMode??=drawMode();
+    s.drawMode=drawMode();
     const partner=s.drawMode==='preset'&&presetEligible()&&s.draw.length>=4?pairings[s.teams[s.draw.length%4][0]]:null;
     const selected = names.includes(partner)?partner:eligible[rand(eligible.length)];
     const picked = [assign(selected)];
@@ -207,12 +212,15 @@
             : s.draw.length<count ? bi('First player for each team','أول لاعب لكل فريق')
             : bi('Drawing partners','قرعة الشركاء')}</div>
         </section>
-        ${done?'':`<button id="draw-spin" class="gold" onclick="Draw.spin()">${bi('Spin the wheel','دوّر العجلة')}</button>`}
+        <div id="draw-cloud-info" class="wh-preset" aria-live="polite"></div>
+        ${presetConflict()? '<p class="wh-preset">'+bi('Previous draw does not match the preset partners. Restart to use the configured pairing.','القرعة السابقة لا تطابق الشركاء المحددين. أعد القرعة.')+'</p><button class="gold" onclick="Draw.restartPreset()">'+bi('Restart preset draw','إعادة القرعة المحددة')+'</button>':done?'':`<button id="draw-spin" class="gold" onclick="Draw.spin()">${bi('Spin the wheel','دوّر العجلة')}</button>`}
+        ${done?'<button class="quiet" onclick="Cloud.open()">'+bi('Show team QR codes','عرض رموز الفرق')+'</button>':''}
       </div>
     </div>`;
   }
 
   function mountDraw() {
+    window.Cloud?.phoneStatus?.();
     const stage = $('stage');
     // Fit by actual glyph advance, in SVG units. The same geometry scales on resize.
     stage.querySelectorAll('.wh-name').forEach(el=>{
@@ -325,6 +333,6 @@
     </div>`;
   }
 
-  window.Draw={view:drawView,mount:mountDraw,spin:draw};
+  window.Draw={view:drawView,mount:mountDraw,spin:draw,restartPreset};
   window.Rewards={view:rewardsView,spin};
 })();

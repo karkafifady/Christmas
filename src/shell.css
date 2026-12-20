@@ -164,3 +164,5 @@ html.reduce *{transition-duration:.01ms!important;animation-duration:.01ms!impor
 .cloud-code{font-family:monospace;font-size:.75em!important;overflow-wrap:anywhere;user-select:all}
 .cloud-links a,.options a,.mu a{color:var(--gold)}
 @media(max-width:800px){.join-phone span{display:none}}
+
+#phone-invites{font-size:.72rem;max-width:9rem;white-space:normal;line-height:1.15;padding:.35rem .5rem}.cloud-note{font-size:.9rem}.cloud-qr{width:min(100%,13rem)}

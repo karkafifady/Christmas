@@ -61,3 +61,8 @@ assert.equal(run("s.draw.slice(0,4).every(n=>['Fadi','Charbel','Rodin','Ricardo'
 run("s=fresh(['Fadi','Charbel','Rodin','Ricardo','Katia','Dany','Rita','Other']);window.Cloud={presetAllowed:()=>true};window.Draw.spin()");
 assert.equal(run('s.drawMode'),'random');
 console.log('Cloud-only preset, random local and changed roster passed');
+run("s=fresh();page='teams';window.Cloud={presetAllowed:()=>false};for(let i=0;i<4;i++)window.Draw.spin();window.Cloud={presetAllowed:()=>true};for(let i=0;i<3;i++)window.Draw.spin()");
+assert.equal(run("s.teams.map(t=>t.slice().sort().join('/')).sort().join('|')"),'Charbel/Roger|Dany/Fadi|Katia/Rodin|Ricardo/Rita');
+run("s=fresh();window.Cloud={presetAllowed:()=>false};window.Draw.spin();window.Cloud={drawBlocked:()=>true,presetAllowed:()=>true};window.Draw.spin()");
+assert.equal(run('s.draw.length'),1);
+console.log('Cloud activation during a compatible draw and blocked unresolved cloud choice passed');

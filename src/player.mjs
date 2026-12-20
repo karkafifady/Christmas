@@ -1,4 +1,4 @@
-import {connect,BASE} from './firebase-client.mjs?v=3.2.0';
+import {connect,BASE} from './firebase-client.mjs?v=3.2.1';
 const $=id=>document.getElementById(id);
 let api,invite,uid,key,promptId,chosen='',pending=false,entry,unsubscribe,online=false;
 const validKey=/^[0-9a-f]{32}$/;

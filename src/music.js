@@ -131,7 +131,7 @@ window.Music = (() => {
       if(!automatic)toast(bi('Finish this question first','أكمل السؤال أولاً'));return
     }
     try{
-      const api=await import('./song-catalog.mjs?v=3.2.0'), entries=await api.publishedSongs();
+      const api=await import('./song-catalog.mjs?v=3.2.1'), entries=await api.publishedSongs();
       if(s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && !['idle','reveal'].includes(before.phase))return;
       if(!entries.length){if(!automatic)toast(bi('No published songs yet','لا توجد أغانٍ منشورة بعد'));return}
       const m=s.song??=fresh();m.titles??={};m.sources??={};
