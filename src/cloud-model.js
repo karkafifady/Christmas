@@ -2,7 +2,7 @@
 (function(root){
  const copy=x=>JSON.parse(JSON.stringify(x));
  const clipId=m=>m?.cloudClip||('clip-'+m?.started+'-'+m?.rounds?.length+'-'+m?.intervals?.length);
- const signature=s=>s.draw.length===s.players.length?JSON.stringify(s.teams):'';
+ const signature=s=>s.draw.length===s.players.length?JSON.stringify([s.tournamentId||'legacy',s.teams]):'';
  function project(previous,state,tokens){
   const next=copy(previous||{}),sig=signature(state),same=sig&&next.teamSignature===sig;
   const links=same?next.links||{}:{},invites=same?next.invites||{}:{};
@@ -12,7 +12,7 @@
    const waiting=m?.phase==='guess'&&!state.results.song&&m.active.includes(i);
    const id=waiting?clipId(m):null;
    const open=waiting&&!Object.prototype.hasOwnProperty.call(m.answers,i);
-   const prompt=waiting?{id,open,question:m.rounds.length+1,clip:m.intervals.length,options:Object.fromEntries(m.library.map((name,j)=>['o'+j,name.replace(/\.[^.]+$/,'')]))}:null;
+   const prompt=waiting?{id,open,question:m.rounds.length+1,clip:m.intervals.length,options:Object.fromEntries(m.library.map((name,j)=>['o'+j,m.titles?.[name]||name.replace(/\.[^.]+$/,'')]))}:null;
    const entry={team:names.join(' & '),number:i+1};
    if(old.claim)entry.claim=old.claim;
    if(prompt){entry.prompt=prompt;if(old.answer?.id===id)entry.answer=old.answer}

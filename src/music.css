@@ -113,3 +113,6 @@
   .mu-info { padding:.65rem }
   .mu .mu-load { width:100% }
 }
+.mu-library a.mu-load{display:block;text-align:center;text-decoration:none;padding:.55rem .65rem;color:var(--gold,#ffe2a0);border:1px solid #8e713f;border-radius:.5rem;font-size:.8rem}
+.mu-library .mu-load{max-width:100%;margin-bottom:.2rem}
+#mu-phone-count{display:block;color:#aaddb9;margin:.3rem 0}

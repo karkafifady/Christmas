@@ -159,3 +159,8 @@ html.reduce *{transition-duration:.01ms!important;animation-duration:.01ms!impor
 .mu-phone-actions{display:grid;gap:.45rem;margin-top:.5rem}
 .mu-phone-actions button{font-size:.85rem;padding:.45em .5em}
 @media(max-width:800px){.cloud-badge{max-width:3.5rem;font-size:.57rem}.cloud-links{grid-template-columns:1fr}}
+.wh-preset{font-size:.86rem;color:var(--gold);margin:.35em 0;letter-spacing:.01em}
+.join-phone{color:var(--gold);font-size:.75rem;text-decoration:none;white-space:nowrap;display:flex;gap:.2em;align-items:center}
+.cloud-code{font-family:monospace;font-size:.75em!important;overflow-wrap:anywhere;user-select:all}
+.cloud-links a,.options a,.mu a{color:var(--gold)}
+@media(max-width:800px){.join-phone span{display:none}}

@@ -155,13 +155,18 @@
     return {i,n:name};
   }
 
+  const pairings={Fadi:'Dany',Rodin:'Katia',Ricardo:'Rita',Charbel:'Roger'};
+  function presetEligible(){return s.teams.length===4&&s.players.length===8&&Object.entries(pairings).flat().every(n=>s.players.includes(n))}
+  function drawMode(){return s.drawMode||(s.draw.length?'random':window.Cloud?.presetAllowed?.()&&presetEligible()?'preset':'random')}
   function draw() {
     if (busy || page!=='teams') return;
     const names = remaining();
     if (!names.length) return;
     const seeded = names.filter(priority);
     const eligible = seeded.length ? seeded : names;
-    const selected = eligible[rand(eligible.length)];
+    s.drawMode??=drawMode();
+    const partner=s.drawMode==='preset'&&presetEligible()&&s.draw.length>=4?pairings[s.teams[s.draw.length%4][0]]:null;
+    const selected = names.includes(partner)?partner:eligible[rand(eligible.length)];
     const picked = [assign(selected)];
     if (names.length===2) picked.push(assign(names.find(n=>n!==selected)));
     record('teams','draw',{picked});
@@ -189,7 +194,7 @@
       <div class="wh-board">
         <h2>${bi('Team Draw','قرعة الفرق')}</h2>
         <section class="panel wh-teams">
-          <h3>${label}</h3>
+          <h3>${label}</h3>${drawMode()==='preset'?'<div class="wh-preset">'+bi('Preset partners · randomized team order','شركاء محددون وترتيب عشوائي')+'</div>':''}
           <div class="wh-grid ${count>4?'wh-many':''}" style="--wh-cols:${count<=4 ? count : Math.ceil(count/2)}">
             ${s.teams.map((names,i)=>`<article class="wh-team ${i===next && !done ? 'wh-active':''}">
               <b>${bi('Team '+(i+1),'الفريق '+(i+1))}</b>

@@ -26,3 +26,13 @@ assert.equal(rules.rules['.read'],false);assert.equal(rules.rules['.write'],fals
 const context={window:{}};vm.createContext(context);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../src/qr.js'),'utf8'),context);
 const qr=context.window.ChristmasQR('https://karkafifady.github.io/Christmas/player.html#'+tokens[0]);assert.match(qr,/<svg .*viewBox="0 0 [0-9]+ [0-9]+"/);assert.match(qr,/<path d="M/);
 console.log('Cloud snapshot, private invitation, answer replay prevention, resets and QR generation tests passed');
+state.teams=[['Fadi','Roger'],['Rodin','Rita']];state.draw=state.players.slice();state.tournamentId='first';
+r=model.project(null,state,tokens);
+state.song={phase:'guess',cloudClip:'c3',current:'song:abcd',active:[0,1],answers:{},library:['song:abcd'],titles:{'song:abcd':'Title / عنوان'},rounds:[],intervals:[[1,2]],started:1000};
+r=model.project(r,state,tokens);
+assert.equal(r.invites[tokens[0]].prompt.options.o0,'Title / عنوان');
+state.tournamentId='second';state.song=null;
+const rotated=['e'.repeat(32),'f'.repeat(32)];
+r=model.project(r,state,rotated);
+assert.equal(r.links[0],rotated[0]);assert.equal(r.invites[tokens[0]],undefined);
+console.log('Bilingual phone titles and tournament invitation rotation passed');

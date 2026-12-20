@@ -50,3 +50,14 @@ assert.equal(run("Object.keys(s.prizes).length"),0);
 assert.equal(run("s.config.labels.length"),5);
 assert.equal(run("valid(s)"),true);
 console.log('Editable roster, custom rewards and preserved reward history passed');
+
+// Preset partners require the specific active cloud host and the exact default roster.
+run("s=fresh();page='teams';window.Cloud={presetAllowed:()=>true};for(let i=0;i<7;i++)window.Draw.spin()");
+assert.equal(run('s.drawMode'),'preset');
+assert.equal(run("s.teams.map(t=>t.slice().sort().join('/')).sort().join('|')"),'Charbel/Roger|Dany/Fadi|Katia/Rodin|Ricardo/Rita');
+run("s=fresh();window.Cloud={presetAllowed:()=>false};for(let i=0;i<7;i++)window.Draw.spin()");
+assert.equal(run('s.drawMode'),'random');
+assert.equal(run("s.draw.slice(0,4).every(n=>['Fadi','Charbel','Rodin','Ricardo'].includes(n))"),true);
+run("s=fresh(['Fadi','Charbel','Rodin','Ricardo','Katia','Dany','Rita','Other']);window.Cloud={presetAllowed:()=>true};window.Draw.spin()");
+assert.equal(run('s.drawMode'),'random');
+console.log('Cloud-only preset, random local and changed roster passed');

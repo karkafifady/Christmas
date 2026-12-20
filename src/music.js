@@ -1,9 +1,11 @@
 /* Local host mode. Audio bytes only live in this tab, never in tournament backups. */
 window.Music = (() => {
   const files = new Map()
-  let ctx, decoded, decodedFile, source, animation, generation = 0, pending = false
+  let ctx, decoded, decodedFile, source, animation, generation = 0, pending = false, catalogAttempted = false
   const indices = () => s.teams.map((_, i) => i)
-  const title = filename => filename.replace(/\.[^.]+$/, '')
+  const title = filename => s.song?.titles?.[filename] || filename.replace(/\.[^.]+$/, '')
+  const pathFor = name => {const path=s.song?.sources?.[name];return typeof path==='string' && /^songs\/audio\/[a-f0-9]{24}\.(mp3|wav|m4a|aac|ogg|flac|webm)$/.test(path)?path:null}
+  const available = name => files.has(name)||pathFor(name)
   const fresh = () => ({
     library: [], used: [], scores: indices().map(() => 0), groups: [indices()],
     active: indices(), rounds: [], phase: 'idle', answers: {}, intervals: [], current: null, plan: s.config.questions
@@ -59,7 +61,7 @@ window.Music = (() => {
     const reveal = m.phase === 'reveal'
     const waiting = m.phase === 'guess'
     const retry = m.phase === 'retry'
-    const missing = m.library.length && m.library.some(name => !files.has(name))
+    const missing = m.library.length && m.library.some(name => !available(name))
     const noNext = !waiting && !retry && m.used.length === m.library.length
     const action = waiting ? bi('Replay', 'إعادة المقطع') : retry ? bi('New clip','مقطع جديد') :
       reveal ? bi('Next song','الأغنية التالية') : bi('Play reversed','شغّل بالمقلوب')
@@ -92,6 +94,8 @@ window.Music = (() => {
         </div>
         <input hidden type="file" id="song-files" accept="audio/*" multiple onchange="Music.add(this.files)">
         <button class="quiet mu-load" onclick="$('song-files').click()">${add} (${m.library.length})</button>
+        <a class="quiet mu-load" href="songs.html" target="_blank" rel="noopener">${bi('Song library','مكتبة الأغاني')}</a>
+        <button class="quiet mu-load" onclick="Music.loadPublished()">${bi('Load published songs','تحميل الأغاني المنشورة')}</button>
         ${headphones()}
       </aside>
       <section class="mu-center">
@@ -112,11 +116,30 @@ window.Music = (() => {
       </section>
       <aside class="panel mu-answers"><h3>${bi('Submissions','الإجابات')}</h3>
         <div class="mu-rows">${rows}</div>
-        <small>${bi('Manual entry','إدخال يدوي')}</small><div class="mu-phone-actions"><button class="quiet" onclick="Cloud.open()">${bi('Phones / QR','الهواتف')}</button><button onclick="Cloud.collect()" ${waiting?'':'disabled'}>${bi('Load phone answers','تحميل الإجابات')}</button></div>
+        <small id="mu-phone-count"></small><small>${bi('Manual entry','إدخال يدوي')}</small><div class="mu-phone-actions"><button class="quiet" onclick="Cloud.open()">${bi('Phones / QR','الهواتف')}</button><button onclick="Cloud.collect()" ${waiting?'':'disabled'}>${bi('Load phone answers','تحميل الإجابات')}</button></div>
       </aside>
     </div>`
   }
 
+  function mount(){
+    window.Cloud?.phoneStatus?.()
+    if(!demo&&!catalogAttempted&&!s.song?.library.length){catalogAttempted=true;loadPublished(true)}
+  }
+  async function loadPublished(automatic=false){
+    const state=s, before=s.song;
+    if(pending||before && !['idle','reveal'].includes(before.phase)){
+      if(!automatic)toast(bi('Finish this question first','أكمل السؤال أولاً'));return
+    }
+    try{
+      const api=await import('./song-catalog.mjs?v=3.2.0'), entries=await api.publishedSongs();
+      if(s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && !['idle','reveal'].includes(before.phase))return;
+      if(!entries.length){if(!automatic)toast(bi('No published songs yet','لا توجد أغانٍ منشورة بعد'));return}
+      const m=s.song??=fresh();m.titles??={};m.sources??={};
+      for(const entry of entries){const key=api.songKey(entry);if(!m.library.includes(key))m.library.push(key);m.titles[key]=api.displayTitle(entry);m.sources[key]=entry.path}
+      record('song','library',{count:m.library.length});render()
+      if(!automatic)toast(bi(entries.length+' published songs loaded','تم تحميل '+entries.length+' أغنية'));
+    }catch(e){if(!automatic)toast(bi('Cannot load song library','تعذر تحميل مكتبة الأغاني'))}
+  }
   function add(selection) {
     if (!selection?.length || pending) return
     const m = s.song ??= fresh()
@@ -146,6 +169,7 @@ window.Music = (() => {
   function afterReset(game) {
     if (!game || game === 'song' || game === 'all') {
       leave()
+      catalogAttempted=false
       files.clear()
       decoded = decodedFile = null
     }
@@ -174,18 +198,23 @@ window.Music = (() => {
       if (!original && !force) return
     }
     const m = s.song
-    if (!m || !m.library.length || m.library.some(name => !files.has(name))) return $('song-files').click()
+    if (!m || !m.library.length || m.library.some(name => !available(name))) return $('song-files').click()
     if (original && m.phase !== 'reveal' || !original && done(m)) return
     const freshSong = !original && (m.phase === 'idle' || m.phase === 'reveal')
     const unused = m.library.filter(name => !m.used.includes(name))
     if (freshSong && !unused.length) return $('song-files').click()
     const name = freshSong ? unused[rand(unused.length)] : m.current
-    const file = files.get(name)
+    let file = files.get(name)
     pending = true
     const id = generation
     try {
       ctx ??= new AudioContext()
       await ctx.resume()
+      if(!file){
+        const path=pathFor(name);if(!path)throw Error('Missing audio')
+        const response=await fetch(new URL(path,location.href));if(!response.ok)throw Error('Audio unavailable')
+        file=await response.blob();if(id!==generation||s.song!==m)return;files.set(name,file)
+      }
       if (decodedFile !== file) {
         const audio = await ctx.decodeAudioData(await file.arrayBuffer())
         if (id !== generation || s.song !== m) return
@@ -283,7 +312,7 @@ window.Music = (() => {
     for (const j of m.active) {
       s.stats.song.push({
         n:performer(m,j), i:j, round:Math.max(0,question - plan(m)), question,
-        clip:m.intervals.length, correct:winners.includes(j), ms:m.answers[j].ms, answer:m.answers[j].name
+        clip:m.intervals.length, correct:winners.includes(j), ms:m.answers[j].ms, answer:title(m.answers[j].name)
       })
     }
     if (!winners.length && !exhausted) {
@@ -345,5 +374,5 @@ window.Music = (() => {
     }
     return true
   }
-  return {view, leave, afterReset, add, play, choose, submit, acceptRemote, complete, valid}
+  return {view, mount, loadPublished, leave, afterReset, add, play, choose, submit, acceptRemote, complete, valid}
 })()

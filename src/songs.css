@@ -1,0 +1,10 @@
+body.songs-page{display:block;height:auto;min-height:100dvh;overflow:auto;background:radial-gradient(ellipse at 50% 0,#294c2c,#071c13 55%);font-size:clamp(15px,2.1vw,18px)}
+.songs-wrap{max-width:780px;margin:0 auto;padding:1.2rem;display:grid;gap:1rem}
+.songs-head{display:flex;align-items:center;gap:1rem}.songs-head img{width:3.6rem;height:4.7rem;object-fit:contain}.songs-head h1{font:bold italic 2rem Lora,Georgia,serif;color:var(--gold)}.songs-head a{margin-left:auto;color:var(--gold);text-decoration:none;font-size:.86rem}
+.songs-panel{padding:1.2rem;display:grid;gap:1rem}.songs-panel h2{text-align:left;font-size:1.35rem}
+#song-form{display:grid;gap:.8rem}#song-form label{display:grid;gap:.35rem}#song-form input{width:100%;padding:.65em}
+.songs-caption{color:var(--muted);font-size:.86rem}.songs-caption a{color:var(--gold)}
+#song-status{font-size:.9rem;overflow-wrap:anywhere;color:var(--gold)}
+.songs-list-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.songs-list-head button{font-size:.8rem}
+#song-list{display:grid;gap:.65rem}.song-row{display:flex;align-items:center;gap:.6rem;padding:.7rem;border:1px solid #527b4c;border-radius:.6rem}.song-row div{flex:1;min-width:0;overflow-wrap:anywhere}.song-row a{color:var(--gold);font-size:.85rem}.song-row button{font-size:.78rem;padding:.5em}
+.song-title-ar{font-size:.88rem;color:var(--muted)}
