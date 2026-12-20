@@ -69,3 +69,6 @@ Guests cannot open, load or play the game song catalog, even after completing a 
 
 ### v3.3.2
 Defaults: five songs and one Perfect Split round. Existing former defaults migrate, other custom counts and active game plans are retained. The `?guest=1` URL isolates local saves and never initializes host authentication or loads the song library, even with a persisted host session. Audio hosted in a public GitHub repository remains publicly accessible.
+
+### v3.3.3
+Larger vertical host controls (Settings, Team QR codes, Cloud) with dedicated space beside the navigation and responsive mobile positioning.
