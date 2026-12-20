@@ -66,3 +66,6 @@ Publish the complete updated `database.rules.json` in Firebase Realtime Database
 
 ## v3.3.1 — host-only song screens
 Guests cannot open, load or play the game song catalog, even after completing a local draw. Reversed Song requires an active authorized host cloud session; both configured accounts are allowed. The Song Library admin page also checks Firebase host authentication before fetching the catalog. It still requires a GitHub token for edits and uploads. The host can navigate to the library in the same tab to reuse the existing login. This is an application UI restriction, not storage privacy: the public GitHub repository and historically published audio remain publicly accessible. For actual secrecy, use host-only local audio or private storage; do not rely on obscurity of file URLs.
+
+### v3.3.2
+Defaults: five songs and one Perfect Split round. Existing former defaults migrate, other custom counts and active game plans are retained. The `?guest=1` URL isolates local saves and never initializes host authentication or loads the song library, even with a persisted host session. Audio hosted in a public GitHub repository remains publicly accessible.

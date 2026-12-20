@@ -166,3 +166,5 @@ html.reduce *{transition-duration:.01ms!important;animation-duration:.01ms!impor
 @media(max-width:800px){.join-phone span{display:none}}
 
 #phone-invites{font-size:.72rem;max-width:9rem;white-space:normal;line-height:1.15;padding:.35rem .5rem}.cloud-note{font-size:.9rem}.cloud-qr{width:min(100%,13rem)}
+
+.version-label{display:inline-block;margin-inline-start:.5em;font-size:.65rem;opacity:.65;color:#f9d890}

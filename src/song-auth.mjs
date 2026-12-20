@@ -1,5 +1,5 @@
-import {connect,hostScope} from './firebase-client.mjs?v=3.3.1';
-import {startSongAdmin,stopSongAdmin} from './song-admin.mjs?v=3.3.1';
+import {connect,hostScope} from './firebase-client.mjs?v=3.3.2';
+import {startSongAdmin,stopSongAdmin} from './song-admin.mjs?v=3.3.2';
 const $=id=>document.getElementById(id);
 let api,opened=false;
 const allowed=()=>!!hostScope(api?.auth.currentUser?.uid);

@@ -136,7 +136,7 @@ window.Music = (() => {
       if(!automatic)toast(bi('Reset Reversed Song to refresh its catalog','أعد لعبة الأغنية لتحديث القائمة'));return
     }
     try{
-      const api=await import('./song-catalog.mjs?v=3.3.1');
+      const api=await import('./song-catalog.mjs?v=3.3.2');
       if(!authorized()||s!==state||s.song!==before)return;
       const entries=await api.publishedSongs();
       if(!authorized()||s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && before.phase!=='idle')return;

@@ -2,9 +2,9 @@
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), bi=(en,ar)=>esc(en)+' · <span lang="ar" dir="rtl">'+esc(ar)+'</span>';
 const games=['pong','split','timing','song'], pages=['teams',...games,'finale'], labels=[['Teams','قرعة الفرق'],['Fear Pong','تحدّي الكاسات'],['Perfect Split','النص بالنص'],['Second Matching','تحدّي الثواني'],['Reversed Song','الأغنية بالمقلوب'],['Finale','الختام']];
 const names=['Fadi','Charbel','Rodin','Ricardo','Katia','Dany','Rita','Roger'];
-const defaultConfig=()=>({counts:[[4,3,1,2],[4,2,1,3],[3,2,1,4],[3,1,1,5]],labels:[['Chocolate','شوكولا'],['Candy','حلوى'],['Mystery gift','هدية مفاجأة'],['Try next time','حظ أوفر']],rounds:2,questions:10,tie:'ask',muted:false,volume:.65,motion:true});
+const defaultConfig=()=>({counts:[[4,3,1,2],[4,2,1,3],[3,2,1,4],[3,1,1,5]],labels:[['Chocolate','شوكولا'],['Candy','حلوى'],['Mystery gift','هدية مفاجأة'],['Try next time','حظ أوفر']],rounds:1,questions:5,defaultsVersion:2,tie:'ask',muted:false,volume:.65,motion:true});
 const fresh=(players=names,count=4,config=defaultConfig())=>({version:3,tournamentId:Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join(''),players:[...players],teams:Array.from({length:count},()=>[]),draw:[],results:{},stats:Object.fromEntries(games.map(g=>[g,[]])),prizes:{},events:[],config:JSON.parse(JSON.stringify(config)),pong:null,split:null,timing:null,song:null,finale:null});
-const storageKey='christmas26-v3';let activeStorageKey=storageKey;const oldKeys=['christmas26','christmas26-v2'], demo=new URLSearchParams(location.search).has('demo');
+const storageKey='christmas26-v3';const guestOnly=new URLSearchParams(location.search).get('guest')==='1';let activeStorageKey=guestOnly?storageKey+':guest':storageKey;const oldKeys=['christmas26','christmas26-v2'], demo=new URLSearchParams(location.search).has('demo');
 let s=fresh(),page='teams',sub='game',busy=false,activeModule=null,toastTimer,confirmCallback=null,saveFailed=false;
 function rand(n){if(!Number.isInteger(n)||n<1)throw Error('Invalid random range');const a=new Uint32Array(1),lim=2**32-2**32%n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -61,7 +61,13 @@ function valid(value){
  for(const [g,m] of Object.entries({pong:window.Pong,split:window.Precision,timing:window.Precision,song:window.Music,finale:window.Finale}))if(v[g]!=null&&m?.valid&&!m.valid(v[g],v))return false;
  return true}catch{return false}
 }
-function boot(){let stored=null;try{stored=localStorage.getItem(storageKey)}catch{};if(stored&&!demo){try{let v=JSON.parse(stored);if(valid(v))s=v;else toast(bi('Invalid save. Import a valid backup.','ملف حفظ غير صالح'))}catch{}}
+function updateRuleDefaults(state){
+ const c=state.config;if(c.defaultsVersion===2)return state;
+ if(c.rounds===2){if(state.split&&!state.stats.split.length&&!state.results.split&&state.split.plan===2)state.split.plan=1;c.rounds=1}
+ if(c.questions===10){if(state.song){state.song.plan??=10;if(state.song.phase==='idle'&&state.song.plan===10)state.song.plan=5}c.questions=5}
+ c.defaultsVersion=2;return state;
+}
+function boot(){let stored=null;try{stored=localStorage.getItem(activeStorageKey)}catch{};if(stored&&!demo){try{let v=JSON.parse(stored);if(valid(v))s=updateRuleDefaults(v);else toast(bi('Invalid save. Import a valid backup.','ملف حفظ غير صالح'))}catch{}}
  if(demo){s=fresh();s.draw=[];s.teams=[['Fadi','Roger'],['Rodin','Rita'],['Charbel','Katia'],['Ricardo','Dany']];for(let r=0;r<2;r++)for(let i=0;i<4;i++)s.draw.push(s.teams[i][r]);let p=new URLSearchParams(location.search);page=pages[+p.get('demo')]||'teams';if(p.has('podium')){s.results={pong:[[0],[1],[2],[3]],split:[[0],[1],[3],[2]],timing:[[0],[2],[1],[3]],song:[[1],[0],[2],[3]]};page='finale'}if(p.has('rewards')){page='pong';s.results.pong=[[0],[1],[2],[3]];sub='rewards'}}
  window.Precision?.afterLoad?.();window.Music?.afterLoad?.();const sparks=$('sparks');sparks.innerHTML=Array.from({length:19},(_,i)=>`<i style="left:${i%2?95-rand(6):rand(6)}%;top:${18+rand(61)}%;--r:${1+rand(3)}px;--o:.${2+rand(7)}"></i>`).join('');render();
 }

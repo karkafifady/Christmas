@@ -1,4 +1,4 @@
-import {validateCatalog, publishedSongs, displayTitle} from './song-catalog.mjs?v=3.3.1';
+import {validateCatalog, publishedSongs, displayTitle} from './song-catalog.mjs?v=3.3.2';
 const $=id=>document.getElementById(id);
 const base='https://api.github.com/repos/karkafifady/Christmas';
 const audioExt=/\.(mp3|wav|m4a|aac|ogg|flac|webm)$/i;

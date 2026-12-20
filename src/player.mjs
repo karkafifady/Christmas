@@ -1,4 +1,4 @@
-import {connect,parseInvite} from './firebase-client.mjs?v=3.3.1';
+import {connect,parseInvite} from './firebase-client.mjs?v=3.3.2';
 const $=id=>document.getElementById(id);
 let api,invite,uid,key,promptId,chosen='',pending=false,entry,unsubscribe,online=false;
 

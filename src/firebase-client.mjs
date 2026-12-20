@@ -8,7 +8,7 @@ const config={
  messagingSenderId:"921178027223",
  appId:"1:921178027223:web:b51f7a06b076e758942c92"
 };
-export {HOST_UID,TEST_UID,BASE,TEST_BASE,hostScope,inviteCode,parseInvite} from "./account-config.mjs?v=3.3.1";
+export {HOST_UID,TEST_UID,BASE,TEST_BASE,hostScope,inviteCode,parseInvite} from "./account-config.mjs?v=3.3.2";
 let promise;
 export function connect(role){
  return promise??=Promise.all([
