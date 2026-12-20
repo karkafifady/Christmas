@@ -42,7 +42,8 @@ function render(){
   const g=games.includes(page);
   $('rail').innerHTML=g||page==='finale'?`<button class="${sub==='game'?'chosen':''}" onclick="go(page,'game')">${page==='finale'?bi('Podium','التتويج'):bi('Game','اللعبة')}</button><button class="${sub!=='game'?'chosen':''}" ${g&&!s.results[page]?'disabled':''} onclick="go(page,'${g?'rewards':'stats'}')">${g?bi('Reward Wheels','عجلات الحظ'):bi('Statistics','الإحصائيات')}</button>${g?'<button class="reset-current" onclick="resetGame(page)">'+bi('Reset game','إعادة اللعبة')+'</button>':''}`:'';
   let html;
-  if(g&&s.draw.length!==s.players.length){html=`<div class="state-empty"><h2>${bi('Complete the team draw','أكملوا قرعة الفرق')}</h2><button class="gold" onclick="go('teams')">${bi('Team draw','قرعة الفرق')}</button></div>`}
+  if(page==='song'&&!window.Cloud?.canAccessSongs?.()){html=window.Music.lockedView()}
+  else if(g&&s.draw.length!==s.players.length){html=`<div class="state-empty"><h2>${bi('Complete the team draw','أكملوا قرعة الفرق')}</h2><button class="gold" onclick="go('teams')">${bi('Team draw','قرعة الفرق')}</button></div>`}
   else if(g&&sub==='rewards'&&s.results[page])activeModule=window.Rewards;
   else if(g&&s.results[page])html=completed(page);
   else activeModule=({teams:window.Draw,pong:window.Pong,split:window.Precision,timing:window.Precision,song:window.Music,finale:window.Finale})[page];

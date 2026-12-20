@@ -1,6 +1,6 @@
 /* Host-only Firebase sync; offline local saves remain authoritative until the host chooses a cloud copy. */
 window.Cloud=(()=>{
- let api,client,connected=false,host=false,active=false,remote=null,revision=0,dirty=false,writing=false,epoch=0,timer,unwatch,watchRoom,status='Local only',detail='',initializing=false,signingIn=false,rotations={},lastSaved='',scope=null;
+ let api,client,connected=false,host=false,active=false,remote=null,revision=0,dirty=false,writing=false,epoch=0,timer,unwatch,watchRoom,status='Local only',detail='',initializing=false,signingIn=false,rotations={},lastSaved='',scope=null,lastSongAccess=false;
  const legacyMarkerKey='christmas26-cloud-active';
  const markerKey=()=>legacyMarkerKey+(scope?':'+scope.kind:'');
  function marker(value){try{if(value==null)localStorage.removeItem(markerKey());else localStorage.setItem(markerKey(),JSON.stringify({revision:value}))}catch{}}
@@ -8,7 +8,8 @@ window.Cloud=(()=>{
  const rootRef=()=>client.ref(client.db,scope.base);
  const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  const words={ 'Local only':'حفظ محلي','Connecting':'جارٍ الاتصال','Cloud saved':'حفظ سحابي','Choose save':'اختر الحفظ','Cloud ready':'السحابة جاهزة','Saving…':'جارٍ الحفظ','Offline / pending':'غير متصل / حفظ معلّق','Sync paused':'المزامنة متوقفة','Rules or network error':'خطأ في الاتصال أو الصلاحيات'};
- function setStatus(v,d=''){status=v;detail=d;const badge=$('cloud-status');if(badge){badge.innerHTML=(scope?.kind==='test'?'TEST · ':'')+bi(v,words[v]||'السحابة');badge.title=d;}refreshPanel();phoneStatus()}
+ function canAccessSongs(){return !demo&&active&&host&&!!scope&&api?.hostScope(client?.auth.currentUser?.uid)?.kind===scope.kind}
+ function setStatus(v,d=''){status=v;detail=d;const badge=$('cloud-status');if(badge){badge.innerHTML=(scope?.kind==='test'?'TEST · ':'')+bi(v,words[v]||'السحابة');badge.title=d;}refreshPanel();phoneStatus();const allowed=canAccessSongs();if(allowed!==lastSongAccess){lastSongAccess=allowed;if(!allowed)window.Music?.afterReset?.('all');if(page==='song'&&!busy)render()}}
  function refreshPanel(){if($('cloud-panel'))$('cloud-panel').innerHTML=panelContent()}
  function localProgress(){return s.draw.length>0||s.events.some(e=>e.action!=='reset-all')||Object.keys(s.results).length>0}
  function candidateFrom(data){if(!data?.snapshot)return null;const candidate=JSON.parse(data.snapshot);if(!valid(candidate))throw Error('Cloud snapshot is invalid or incompatible');return candidate}
@@ -61,7 +62,7 @@ window.Cloud=(()=>{
   if(demo||initializing)return;
   if(client){if(await reload())selectAfterRead();return}
   initializing=true;setStatus('Connecting');
-  try{api??=await import('./firebase-client.mjs?v=3.3.0');client=await api.connect('host');const next=api.hostScope(client.auth.currentUser?.uid);host=!!next;if(next)switchScope(next);
+  try{api??=await import('./firebase-client.mjs?v=3.3.1');client=await api.connect('host');const next=api.hostScope(client.auth.currentUser?.uid);host=!!next;if(next)switchScope(next);
    unwatch=client.onValue(client.ref(client.db,'.info/connected'),snap=>{connected=snap.val()===true;if(active){setStatus(connected?(dirty||writing||!revision?'Saving…':'Cloud saved'):'Offline / pending');if(connected)flush()}});
    if(host){if(await reload())selectAfterRead()}else setStatus('Local only');
   }catch(e){setStatus('Rules or network error',String(e.code||e.message))}finally{initializing=false;refreshPanel();refreshTeams()}
@@ -111,5 +112,5 @@ window.Cloud=(()=>{
  async function boot(){if(!demo)await init()}
  function drawBlocked(){if(!blocked())return false;toast(bi('Connect or choose your cloud save before drawing','اتصل بالسحابة أو اختر الحفظ قبل القرعة'));open();return true}
  function resetSaved(){if(!active)return false;clearTimeout(timer);dirty=true;setStatus(connected?'Saving…':'Offline / pending','Reset queued; local progress cleared.');flush();return true}
- return {boot,open,drawBlocked,needsChoice,login,reload,resume,useLocal,changed,collect,copy,replace,logout,resetSaved,phoneStatus,isActive:()=>active,isTest:()=>scope?.kind==='test',presetAllowed:()=>active&&host&&scope?.preset===true&&client?.auth.currentUser?.uid===api?.HOST_UID};
+ return {boot,open,canAccessSongs,drawBlocked,needsChoice,login,reload,resume,useLocal,changed,collect,copy,replace,logout,resetSaved,phoneStatus,isActive:()=>active,isTest:()=>scope?.kind==='test',presetAllowed:()=>active&&host&&scope?.preset===true&&client?.auth.currentUser?.uid===api?.HOST_UID};
 })();

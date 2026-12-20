@@ -10,3 +10,5 @@ body.songs-page{display:block;height:auto;min-height:100dvh;overflow:auto;backgr
 .song-title-ar{font-size:.88rem;color:var(--muted)}
 
 #list-status{color:var(--gold);font-size:.9rem;overflow-wrap:anywhere;position:sticky;top:.3rem;z-index:1;background:#0d281c;border-radius:.4rem;padding:.45rem}.songs-token-actions{display:flex;flex-wrap:wrap;gap:.5rem}.songs-token-actions button{font-size:.85rem}
+
+#songs-private:not([hidden]){display:grid;gap:1rem}#songs-private[hidden],#songs-login[hidden]{display:none!important}#songs-login{display:grid;gap:.8rem}#songs-login label{display:grid;gap:.3rem}

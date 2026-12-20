@@ -56,7 +56,10 @@ window.Music = (() => {
       </g></svg>`
   }
 
+  const authorized=()=>window.Cloud?.canAccessSongs?.()===true;
+  function lockedView(){return '<div class="state-empty"><h2>'+bi('Reversed Song','الأغنية بالمقلوب')+'</h2><p>'+bi('The song library is available only to signed-in hosts.','مكتبة الأغاني متاحة للمضيف بعد تسجيل الدخول فقط.')+'</p><button class="gold" onclick="Cloud.open()">'+bi('Host sign-in','تسجيل دخول المضيف')+'</button></div>'}
   function view() {
+    if(!authorized())return lockedView();
     const m = s.song || fresh()
     const reveal = m.phase === 'reveal'
     const waiting = m.phase === 'guess'
@@ -94,7 +97,7 @@ window.Music = (() => {
         </div>
         <input hidden type="file" id="song-files" accept="audio/*" multiple onchange="Music.add(this.files)">
         <button class="quiet mu-load" onclick="$('song-files').click()">${add} (${m.library.length})</button>
-        <a class="quiet mu-load" href="songs.html" target="_blank" rel="noopener">${bi('Song library','مكتبة الأغاني')}</a>
+        <a class="quiet mu-load" href="songs.html">${bi('Song library','مكتبة الأغاني')}</a>
         <button class="quiet mu-load" onclick="Music.loadPublished()">${bi('Load published songs','تحميل الأغاني المنشورة')}</button>
         ${headphones()}
       </aside>
@@ -122,17 +125,21 @@ window.Music = (() => {
   }
 
   function mount(){
+    if(!authorized())return;
     window.Cloud?.phoneStatus?.()
     if(!demo&&!catalogAttempted&&!s.song?.library.length){catalogAttempted=true;loadPublished(true)}
   }
   async function loadPublished(automatic=false){
+    if(!authorized())return;
     const state=s, before=s.song;
     if(pending||before && before.phase!=='idle'){
       if(!automatic)toast(bi('Reset Reversed Song to refresh its catalog','أعد لعبة الأغنية لتحديث القائمة'));return
     }
     try{
-      const api=await import('./song-catalog.mjs?v=3.2.2'), entries=await api.publishedSongs();
-      if(s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && before.phase!=='idle')return;
+      const api=await import('./song-catalog.mjs?v=3.3.1');
+      if(!authorized()||s!==state||s.song!==before)return;
+      const entries=await api.publishedSongs();
+      if(!authorized()||s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && before.phase!=='idle')return;
       if(!entries.length&&!before){if(!automatic)toast(bi('No published songs yet','لا توجد أغانٍ منشورة بعد'));return}
       const m=s.song??=fresh();m.titles??={};m.sources??={};
       if(m.phase==='idle'){const live=new Set(entries.map(api.songKey));m.library=m.library.filter(key=>!Object.hasOwn(m.sources,key)||live.has(key));for(const key of Object.keys(m.sources)){if(!live.has(key)){delete m.sources[key];delete m.titles[key];files.delete(key)}}}
@@ -142,6 +149,7 @@ window.Music = (() => {
     }catch(e){if(!automatic)toast(bi('Cannot load song library','تعذر تحميل مكتبة الأغاني'))}
   }
   function add(selection) {
+    if(!authorized())return;
     if (!selection?.length || pending) return
     const m = s.song ??= fresh()
     for (const file of selection) {
@@ -193,6 +201,7 @@ window.Music = (() => {
     return [from, from + n]
   }
   async function play(original = false, force = false) {
+    if(!authorized())return;
     if (busy || pending || page !== 'song') return
     if (source) {
       stop()
@@ -211,18 +220,19 @@ window.Music = (() => {
     try {
       ctx ??= new AudioContext()
       await ctx.resume()
+      if(!authorized()||id!==generation||s.song!==m)return
       if(!file){
         const path=pathFor(name);if(!path)throw Error('Missing audio')
         const response=await fetch(new URL(path,location.href));if(!response.ok)throw Error('Audio unavailable')
-        file=await response.blob();if(id!==generation||s.song!==m)return;files.set(name,file)
+        file=await response.blob();if(!authorized()||id!==generation||s.song!==m)return;files.set(name,file)
       }
       if (decodedFile !== file) {
         const audio = await ctx.decodeAudioData(await file.arrayBuffer())
-        if (id !== generation || s.song !== m) return
+        if (!authorized() || id !== generation || s.song !== m) return
         decoded = audio
         decodedFile = file
       }
-      if (id !== generation || s.song !== m) return
+      if (!authorized() || id !== generation || s.song !== m) return
       const intervals = freshSong ? [] : m.intervals
       if (!freshSong && (decoded.length !== m.length || decoded.sampleRate !== m.rate)) throw Error('Audio mismatch')
       const next = !original && m.phase !== 'guess'
@@ -277,6 +287,7 @@ window.Music = (() => {
     }
   }
   function choose(i) {
+    if(!authorized())return;
     const m = s.song
     if (pending || m?.phase !== 'guess' || !awaiting(m,i)) return
     modal(`<div class="mu-pick">
@@ -289,6 +300,7 @@ window.Music = (() => {
   }
 
   function submit(i) {
+    if(!authorized())return;
     const m = s.song
     const index = $('guess'+i)?.value
     if (!index || !m?.library[index] || m.phase !== 'guess' || !awaiting(m,i)) return
@@ -296,6 +308,7 @@ window.Music = (() => {
     accept(i,Number(index),Math.max(0,Date.now()-m.started))
   }
   function acceptRemote(i,index,ms,id){
+    if(!authorized())return;
     if(!window.CloudModel||CloudModel.clipId(s.song)!==id)return;
     accept(i,index,ms);
   }
@@ -341,6 +354,7 @@ window.Music = (() => {
     if (winners.length) sound('win')
   }
   function complete() {
+    if(!authorized())return;
     if (s.song && done(s.song)) finish('song',s.song.groups)
   }
 
@@ -375,5 +389,5 @@ window.Music = (() => {
     }
     return true
   }
-  return {view, mount, loadPublished, leave, afterReset, add, play, choose, submit, acceptRemote, complete, valid}
+  return {view, lockedView, mount, loadPublished, leave, afterReset, add, play, choose, submit, acceptRemote, complete, valid}
 })()

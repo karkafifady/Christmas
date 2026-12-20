@@ -17,9 +17,9 @@ function device(authenticated=true,initialUid=host){
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
- const a=device(false);await a.run('Cloud.boot()');assert.equal(a.run('Cloud.isActive()'),false);
+ const a=device(false);await a.run('Cloud.boot()');assert.equal(a.run('Cloud.isActive()'),false);assert.equal(a.run('Cloud.canAccessSongs()'),false);assert.match(a.run('Music.view()'),/signed-in hosts/);
  a.run("$('cloud-email').value='host@example.com';$('cloud-pass').value='test'");await a.run('Cloud.login()');await tick();
- assert.equal(a.run('Cloud.isActive()'),true);assert.equal(JSON.parse(rooms.christmas2026.snapshot).draw.length,0);
+ assert.equal(a.run('Cloud.isActive()'),true);assert.equal(a.run('Cloud.canAccessSongs()'),true);assert.equal(JSON.parse(rooms.christmas2026.snapshot).draw.length,0);
  a.run('for(let i=0;i<7;i++)Draw.spin();Cloud.resetSaved()');await tick();
  assert.equal(JSON.parse(rooms.christmas2026.snapshot).draw.length,8);assert.equal(Object.keys(rooms.christmas2026.links).length,4);
  assert.equal(JSON.parse(rooms.christmas2026.snapshot).teams.map(t=>t.slice().sort().join('/')).sort().join('|'),'Charbel/Roger|Dany/Fadi|Katia/Rodin|Ricardo/Rita');
@@ -27,13 +27,13 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  listeners=[];const b=device();await b.run('Cloud.boot()');await tick();
  assert.equal(b.run('Cloud.isActive()'),true);assert.equal(b.run('JSON.stringify(s.teams)'),previous);
  const preserved=JSON.stringify(rooms.christmas2026);
- await b.run('Cloud.logout()');await b.run("$('cloud-email').value='test@example.com';$('cloud-pass').value='test';Cloud.login()");await tick();
- assert.equal(b.run('Cloud.isActive()'),true);assert.equal(b.run('Cloud.presetAllowed()'),false);
+ await b.run('Cloud.logout()');assert.equal(b.run('Cloud.canAccessSongs()'),false);await b.run("$('cloud-email').value='test@example.com';$('cloud-pass').value='test';Cloud.login()");await tick();
+ assert.equal(b.run('Cloud.isActive()'),true);assert.equal(b.run('Cloud.canAccessSongs()'),true);assert.equal(b.run('Cloud.presetAllowed()'),false);
  assert.equal(b.run('s.draw.length'),0);assert.equal(b.run('activeStorageKey'),'christmas26-v3:test');
  b.run('for(let i=0;i<7;i++)Draw.spin();Cloud.resetSaved()');await tick();
  assert.equal(JSON.parse(rooms.christmas2026_test.snapshot).drawMode,'random');assert.equal(Object.keys(rooms.christmas2026_test.links).length,4);
  b.run('resetAll()');await tick();assert.equal(JSON.parse(rooms.christmas2026_test.snapshot).draw.length,0);assert.equal(JSON.stringify(rooms.christmas2026),preserved);
- await b.run('Cloud.logout()');await b.run("$('cloud-email').value='host@example.com';$('cloud-pass').value='test';Cloud.login()");await tick();
+ await b.run('Cloud.logout()');assert.equal(b.run('Cloud.canAccessSongs()'),false);await b.run("$('cloud-email').value='host@example.com';$('cloud-pass').value='test';Cloud.login()");await tick();
  assert.equal(b.run('Cloud.presetAllowed()'),true);assert.equal(b.run('JSON.stringify(s.teams)'),previous);
  assert.equal(b.run('activeStorageKey'),'christmas26-v3:championship');
  assert.equal(JSON.parse(rooms.christmas2026_test.snapshot).draw.length,0);
