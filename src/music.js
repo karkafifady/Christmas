@@ -127,14 +127,15 @@ window.Music = (() => {
   }
   async function loadPublished(automatic=false){
     const state=s, before=s.song;
-    if(pending||before && !['idle','reveal'].includes(before.phase)){
-      if(!automatic)toast(bi('Finish this question first','أكمل السؤال أولاً'));return
+    if(pending||before && before.phase!=='idle'){
+      if(!automatic)toast(bi('Reset Reversed Song to refresh its catalog','أعد لعبة الأغنية لتحديث القائمة'));return
     }
     try{
-      const api=await import('./song-catalog.mjs?v=3.2.1'), entries=await api.publishedSongs();
-      if(s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && !['idle','reveal'].includes(before.phase))return;
-      if(!entries.length){if(!automatic)toast(bi('No published songs yet','لا توجد أغانٍ منشورة بعد'));return}
+      const api=await import('./song-catalog.mjs?v=3.2.2'), entries=await api.publishedSongs();
+      if(s!==state||s.song!==before||page!=='song'||sub!=='game'||pending||before && before.phase!=='idle')return;
+      if(!entries.length&&!before){if(!automatic)toast(bi('No published songs yet','لا توجد أغانٍ منشورة بعد'));return}
       const m=s.song??=fresh();m.titles??={};m.sources??={};
+      if(m.phase==='idle'){const live=new Set(entries.map(api.songKey));m.library=m.library.filter(key=>!Object.hasOwn(m.sources,key)||live.has(key));for(const key of Object.keys(m.sources)){if(!live.has(key)){delete m.sources[key];delete m.titles[key];files.delete(key)}}}
       for(const entry of entries){const key=api.songKey(entry);if(!m.library.includes(key))m.library.push(key);m.titles[key]=api.displayTitle(entry);m.sources[key]=entry.path}
       record('song','library',{count:m.library.length});render()
       if(!automatic)toast(bi(entries.length+' published songs loaded','تم تحميل '+entries.length+' أغنية'));
