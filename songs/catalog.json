@@ -64,5 +64,11 @@
     "en": "Ziad Bourji - Shou Helou",
     "ar": "شو حلو",
     "path": "songs/audio/56b69cfd270e036ef94b434d.mp3"
+  },
+  {
+    "id": "d48e26f67f234a745ce234be",
+    "en": "Nancy Ajram - Aam Betaala' Feek",
+    "ar": "عم بتعلق فيك",
+    "path": "songs/audio/d48e26f67f234a745ce234be.mp3"
   }
 ]
