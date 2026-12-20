@@ -28,5 +28,11 @@
     "en": "Aala Shanak",
     "ar": "على شانك",
     "path": "songs/audio/c1dfa045ee621947ae251301.mp3"
+  },
+  {
+    "id": "ec030752b4bbd948d4222bf9",
+    "en": "El Bint El Awiye",
+    "ar": "البنت القوية",
+    "path": "songs/audio/ec030752b4bbd948d4222bf9.mp3"
   }
 ]
